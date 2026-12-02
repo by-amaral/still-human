@@ -1,0 +1,265 @@
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  const scene = document.querySelector(".experience");
+  const plane = document.querySelector(".scene-plane");
+  const exploration = document.querySelector("#exploration");
+  const exploreButton = document.querySelector(".explore-toggle");
+  const enterButton = document.querySelector(".enter-button");
+  const motionButton = document.querySelector(".motion-toggle");
+  const slider = document.querySelector("#time-slider");
+  const clock = document.querySelector("#clock");
+  const autoButton = document.querySelector(".auto-time");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  const notes = {
+    diario: [
+      "Registro ficcional",
+      "Contar os dias.",
+      "“Manter a rotina. Não esquecer quem eu sou.”",
+    ],
+    radio: [
+      "Fragmento atmosférico",
+      "Alguém na escuta?",
+      "Do outro lado, só silêncio.",
+    ],
+    janela: [
+      "Fragmento atmosférico",
+      "Antes que anoiteça.",
+      "A última luz do dia atravessa as tábuas.",
+    ],
+  };
+  let motion = !reduced.matches;
+  let exploring = false;
+  let automatic = true;
+  let inView = true;
+  let frame = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let targetX = 0;
+  let targetY = 0;
+  let pointerX = 58;
+  let pointerY = 44;
+  let geometry = { top: 0, height: 1, rect: null };
+  let scrollDirty = true;
+  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+
+  function measure() {
+    const rect = scene.getBoundingClientRect();
+    geometry = {
+      top: rect.top + scrollY,
+      height: rect.height,
+      rect: plane.getBoundingClientRect(),
+    };
+    scrollDirty = true;
+    schedule();
+  }
+
+  function setTime(value) {
+    const hour = clamp(Number(value), 7, 24);
+    const darkness = clamp((hour - 16) / 6, 0, 1);
+    scene.style.setProperty("--night", darkness.toFixed(3));
+    const minutes = Math.round(hour * 60);
+    const displayHour = Math.floor(minutes / 60) % 24;
+    const displayMinutes = minutes % 60;
+    clock.value = `${String(displayHour).padStart(2, "0")}:${String(displayMinutes).padStart(2, "0")}`;
+    slider.value = hour;
+    slider.setAttribute(
+      "aria-valuetext",
+      `${displayHour} horas e ${displayMinutes} minutos, ${hour < 12 ? "manhã" : hour < 18 ? "tarde" : "noite"}`,
+    );
+    const windowSelected =
+      document
+        .querySelector('[data-object="janela"]')
+        .getAttribute("aria-pressed") === "true";
+    if (windowSelected) {
+      const body = document.querySelector("#note-body");
+      const text =
+        hour >= 18
+          ? "Quando a luz acaba, cada ruído parece mais perto."
+          : notes.janela[2];
+      if (body.textContent !== text) body.textContent = text;
+    }
+  }
+
+  function schedule() {
+    if (!frame && inView && !document.hidden)
+      frame = requestAnimationFrame(render);
+  }
+
+  function render() {
+    frame = 0;
+    if (!inView || document.hidden) return;
+    if (scrollDirty) {
+      const progress = clamp(
+        (scrollY - geometry.top) / (geometry.height * 0.7),
+        0,
+        1,
+      );
+      if (automatic) setTime(16 + progress * 7);
+      scene.style.setProperty(
+        "--scroll-shift",
+        motion ? `${progress * 32}px` : "0px",
+      );
+      geometry.rect = plane.getBoundingClientRect();
+      scrollDirty = false;
+    }
+    currentX = motion ? currentX + (targetX - currentX) * 0.1 : 0;
+    currentY = motion ? currentY + (targetY - currentY) * 0.1 : 0;
+    scene.style.setProperty("--pan-x", `${currentX.toFixed(2)}px`);
+    scene.style.setProperty("--pan-y", `${currentY.toFixed(2)}px`);
+    scene.style.setProperty("--light-x", `${pointerX.toFixed(2)}%`);
+    scene.style.setProperty("--light-y", `${pointerY.toFixed(2)}%`);
+    if (
+      motion &&
+      (Math.abs(currentX - targetX) > 0.05 ||
+        Math.abs(currentY - targetY) > 0.05)
+    )
+      schedule();
+  }
+
+  function setExploration(open) {
+    exploring = open;
+    scene.classList.toggle("exploring", open);
+    document
+      .querySelector(".scene-intro")
+      .setAttribute("aria-hidden", String(open));
+    exploration.hidden = !open;
+    enterButton.hidden = open;
+    exploreButton.setAttribute("aria-expanded", String(open));
+    enterButton.setAttribute("aria-expanded", String(open));
+    document.querySelector("[data-explore-label]").textContent = open
+      ? "Sair"
+      : "Explorar";
+    targetX = targetY = 0;
+    scene.classList.remove("pointer-light");
+    if (open) document.querySelector(".hotspot").focus({ preventScroll: true });
+    else exploreButton.focus({ preventScroll: true });
+    measure();
+  }
+
+  function applyMotion() {
+    root.dataset.motion = motion ? "on" : "off";
+    motionButton.setAttribute("aria-pressed", String(!motion));
+    const label = motion ? "Pausar movimento" : "Ativar movimento";
+    motionButton.setAttribute("aria-label", label);
+    motionButton.title = label;
+    targetX = targetY = 0;
+    if (!motion) scene.classList.remove("pointer-light");
+    scrollDirty = true;
+    schedule();
+  }
+
+  exploreButton.addEventListener("click", () => setExploration(!exploring));
+  enterButton.addEventListener("click", () => setExploration(true));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && exploring) setExploration(false);
+  });
+  motionButton.addEventListener("click", () => {
+    motion = !motion;
+    applyMotion();
+  });
+  reduced.addEventListener("change", () => {
+    motion = !reduced.matches;
+    applyMotion();
+  });
+
+  document.querySelectorAll(".hotspot").forEach((button) => {
+    button.addEventListener("click", () => {
+      document
+        .querySelectorAll(".hotspot")
+        .forEach((other) =>
+          other.setAttribute("aria-pressed", String(other === button)),
+        );
+      const [kind, title, body] = notes[button.dataset.object];
+      document.querySelector("#note-kind").textContent = kind;
+      document.querySelector("#note-title").textContent = title;
+      document.querySelector("#note-body").textContent = body;
+      if (button.dataset.object === "janela") setTime(slider.value);
+      const note = document.querySelector("#object-note");
+      note.classList.remove("note-changed");
+      requestAnimationFrame(() => note.classList.add("note-changed"));
+    });
+  });
+
+  function manualTime(value) {
+    automatic = false;
+    autoButton.setAttribute("aria-pressed", "false");
+    setTime(value);
+  }
+  slider.addEventListener("input", () => manualTime(slider.value));
+  document
+    .querySelectorAll("[data-time]")
+    .forEach((button) =>
+      button.addEventListener("click", () => manualTime(button.dataset.time)),
+    );
+  autoButton.addEventListener("click", () => {
+    automatic = !automatic;
+    autoButton.setAttribute("aria-pressed", String(automatic));
+    scrollDirty = true;
+    schedule();
+  });
+
+  scene.addEventListener(
+    "pointermove",
+    (event) => {
+      if (
+        !motion ||
+        !finePointer.matches ||
+        event.pointerType !== "mouse" ||
+        !geometry.rect
+      )
+        return;
+      if (event.target.closest("a, button, input, .object-note")) return;
+      const rect = geometry.rect;
+      pointerX = clamp(
+        ((event.clientX - rect.left) / rect.width) * 100,
+        0,
+        100,
+      );
+      pointerY = clamp(
+        ((event.clientY - rect.top) / rect.height) * 100,
+        0,
+        100,
+      );
+      targetX = (event.clientX / innerWidth - 0.5) * 12;
+      targetY = (event.clientY / innerHeight - 0.5) * 8;
+      scene.classList.toggle("pointer-light", exploring);
+      schedule();
+    },
+    { passive: true },
+  );
+  scene.addEventListener("pointerleave", () => {
+    targetX = targetY = 0;
+    scene.classList.remove("pointer-light");
+    schedule();
+  });
+  plane.addEventListener("transitionend", measure);
+  addEventListener("resize", measure, { passive: true });
+  addEventListener(
+    "scroll",
+    () => {
+      scrollDirty = true;
+      schedule();
+    },
+    { passive: true },
+  );
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    } else measure();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      inView = entries[0].isIntersecting;
+      if (!inView) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else measure();
+    }).observe(scene);
+  }
+  root.classList.add("enhanced");
+  applyMotion();
+  measure();
+})();

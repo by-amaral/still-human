@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121715" />
+    <meta
+      name="description"
+      content="Entre no abrigo de STILL HUMAN. Uma proposta de sobrevivência e horror narrativo inspirada em Eu Sou a Lenda, de Richard Matheson."
+    />
+    <title>STILL HUMAN — Antes que anoiteça</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./assets/fonts/barlow-condensed-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./experience.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#projeto">Pular a experiência</a>
+    <main>
+      <section class="experience" id="abrigo" aria-labelledby="game-title">
+        <div class="environment" aria-hidden="true">
+          <div class="scene-plane">
+            <picture>
+              <source
+                media="(max-width: 600px)"
+                srcset="./assets/images/abrigo-v3-1000.webp"
+              />
+              <img
+                src="./assets/images/abrigo-v3-1536.webp"
+                width="1536"
+                height="1024"
+                fetchpriority="high"
+                alt=""
+              />
+            </picture>
+            <div class="night-layer"></div>
+            <div class="lamp-glow"></div>
+          </div>
+          <div class="scene-vignette"></div>
+        </div>
+
+        <header class="site-header">
+          <a class="monogram" href="#abrigo" aria-label="Still Human, início"
+            >SH<span aria-hidden="true">/</span></a
+          >
+          <p class="header-caption">Um dia de cada vez.</p>
+          <nav aria-label="Navegação principal">
+            <button
+              class="explore-toggle js-control"
+              type="button"
+              aria-expanded="false"
+              aria-controls="exploration"
+            >
+              <span data-explore-label>Explorar</span
+              ><span class="plus" aria-hidden="true"></span>
+            </button>
+            <a href="#projeto">O projeto</a>
+            <button
+              class="motion-toggle js-control"
+              type="button"
+              aria-label="Pausar movimento"
+              aria-pressed="false"
+              title="Pausar movimento"
+            >
+              <span class="pause-icon" aria-hidden="true"></span>
+            </button>
+          </nav>
+        </header>
+
+        <div class="scene-intro">
+          <p class="eyebrow">Sobrevivência / Horror narrativo</p>
+          <p class="opening-line">O mundo mudou.<br />Você ainda está aqui.</p>
+        </div>
+        <button
+          class="enter-button js-control"
+          type="button"
+          aria-expanded="false"
+          aria-controls="exploration"
+        >
+          <span class="enter-orbit" aria-hidden="true"
+            ><span class="plus"></span
+          ></span>
+          <span>Explore o abrigo</span>
+        </button>
+        <div class="hero-brand">
+          <p>Ainda há algo de humano.</p>
+          <h1 id="game-title">STILL HUMAN</h1>
+        </div>
+
+        <div id="exploration" class="exploration" hidden>
+          <p class="explore-heading">
+            O abrigo<span>Toque nos objetos. Conheça o silêncio.</span>
+          </p>
+          <div class="hotspot-plane">
+            <button
+              class="hotspot"
+              data-object="diario"
+              style="--x: 58%; --y: 44%"
+              type="button"
+              aria-pressed="false"
+              aria-controls="object-note"
+            >
+              <span class="hotspot-mark" aria-hidden="true"></span
+              ><span class="hotspot-label">Diário</span>
+            </button>
+            <button
+              class="hotspot"
+              data-object="radio"
+              style="--x: 66%; --y: 35%"
+              type="button"
+              aria-pressed="false"
+              aria-controls="object-note"
+            >
+              <span class="hotspot-mark" aria-hidden="true"></span
+              ><span class="hotspot-label">Rádio</span>
+            </button>
+            <button
+              class="hotspot"
+              data-object="janela"
+              style="--x: 68%; --y: 17%"
+              type="button"
+              aria-pressed="false"
+              aria-controls="object-note"
+            >
+              <span class="hotspot-mark" aria-hidden="true"></span
+              ><span class="hotspot-label">Janela</span>
+            </button>
+          </div>
+          <aside
+            class="object-note"
+            id="object-note"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <p class="eyebrow" id="note-kind">Dentro do abrigo</p>
+            <h2 id="note-title">O que ainda resta.</h2>
+            <p id="note-body">
+              Um diário, um rádio, uma janela. Pequenos vestígios de uma vida
+              interrompida.
+            </p>
+          </aside>
+        </div>
+
+        <div class="experience-bottom">
+          <a class="scroll-cue" href="#projeto"
+            ><span class="scroll-track" aria-hidden="true"></span
+            ><span>Antes que anoiteça</span></a
+          >
+          <div
+            class="time-control js-control"
+            role="group"
+            aria-label="Iluminação do abrigo"
+          >
+            <div class="time-heading">
+              <label for="time-slider">Mude a luz</label
+              ><output id="clock" for="time-slider" aria-hidden="true"
+                >16:00</output
+              >
+            </div>
+            <input
+              type="range"
+              id="time-slider"
+              min="7"
+              max="24"
+              step="0.1"
+              value="16"
+              aria-valuetext="16 horas, tarde"
+            />
+            <div class="time-labels">
+              <button type="button" data-time="9">Dia</button
+              ><button class="auto-time" type="button" aria-pressed="true">
+                Pelo scroll</button
+              ><button type="button" data-time="23">Noite</button>
+            </div>
+          </div>
+        </div>
+        <p class="art-caption">Arte conceitual · Não representa gameplay</p>
+      </section>
+
+      <section class="project" id="projeto" aria-labelledby="project-title">
+        <div class="project-topline">
+          <span class="eyebrow">O jogo</span
+          ><span class="project-status">Em desenvolvimento</span>
+        </div>
+        <div class="project-content">
+          <h2 id="project-title">
+            SAIR.<br />VOLTAR.<br /><span>CONTINUAR.</span>
+          </h2>
+          <div class="project-info">
+            <p>
+              Uma campanha de sobrevivência e horror top-down. Explore, encontre
+              pistas e retorne ao abrigo.
+            </p>
+            <p class="reference">
+              Inspirado em <cite>Eu Sou a Lenda</cite>,<br />de Richard
+              Matheson.
+            </p>
+            <a
+              class="project-link"
+              href="https://github.com/by-amaral/still-human"
+              >Acompanhar o projeto<span
+                class="link-square"
+                aria-hidden="true"
+              ></span
+            ></a>
+            <details class="credits">
+              <summary>Créditos e planejamento</summary>
+              <div>
+                <p>Guilherme Amaral<br />Sistemas de Informação · UEA</p>
+                <p>
+                  Proposta em desenvolvimento. Mecânicas ainda em definição.
+                </p>
+                <p>
+                  Arte original gerada com IA. Tipografia Barlow Condensed e IBM
+                  Plex Sans.
+                </p>
+                <a href="https://github.com/by-amaral/still-human/issues"
+                  >Planejamento técnico (pode conter spoilers)</a
+                >
+              </div>
+            </details>
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>STILL HUMAN © 2026</span
+          ><span>Um projeto de Guilherme Amaral</span
+          ><a href="#abrigo">Voltar ao abrigo</a>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>

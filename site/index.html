@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111612" />
+    <meta
+      name="description"
+      content="STILL HUMAN. Explore o abrigo, leia o diário e sintonize o rádio ao longo de um dia. Um projeto de horror e sobrevivência de Guilherme Amaral."
+    />
+    <title>STILL HUMAN</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./assets/fonts/barlow-condensed-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./sound.js" defer></script>
+    <script src="./experience.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#projeto">Pular para o projeto</a>
+    <header class="site-header">
+      <a class="monogram" href="#inicio" aria-label="Still Human, início"
+        >SH<span aria-hidden="true">/</span></a
+      >
+      <nav aria-label="Seções">
+        <a href="#abrigo">Abrigo</a>
+        <a href="#diario">Diário</a>
+        <a href="#radio">Rádio</a>
+        <a href="#download">Download</a>
+      </nav>
+      <button
+        class="sound-toggle js-control"
+        type="button"
+        aria-pressed="false"
+        aria-label="Ativar som"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9h4l5-4v14l-5-4H4z" />
+          <path class="sound-off" d="m17 9 5 6m0-6-5 6" />
+          <path class="sound-on" d="M17 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14" />
+        </svg>
+        <span>Som</span>
+      </button>
+    </header>
+    <main>
+      <section
+        class="hero chapter"
+        id="inicio"
+        aria-labelledby="game-title"
+        data-soundscape="morning"
+      >
+        <div class="hero-scene" aria-hidden="true">
+          <picture
+            ><source
+              media="(max-width: 600px)"
+              srcset="./assets/images/abrigo-v4-1000.webp" />
+            <img
+              src="./assets/images/abrigo-v4-1536.webp"
+              width="1536"
+              height="1024"
+              fetchpriority="high"
+              alt=""
+          /></picture>
+          <div class="day-shade"></div>
+        </div>
+        <h1 id="game-title">STILL HUMAN</h1>
+        <a class="enter-link" href="#abrigo"
+          >Entrar no abrigo<span class="scroll-line" aria-hidden="true"></span
+        ></a>
+      </section>
+
+      <section
+        class="shelter chapter"
+        id="abrigo"
+        aria-labelledby="shelter-title"
+        data-soundscape="shelter"
+      >
+        <div class="shelter-grid">
+          <div class="shelter-copy">
+            <h2 class="section-title" id="shelter-title">ABRIGO</h2>
+          </div>
+          <div class="house-map" role="group" aria-label="Objetos do abrigo">
+            <div class="house-plane">
+              <picture
+                ><source
+                  media="(max-width: 600px)"
+                  srcset="./assets/images/abrigo-v4-1000.webp" />
+                <img
+                  src="./assets/images/abrigo-v4-1536.webp"
+                  width="1536"
+                  height="1024"
+                  loading="lazy"
+                  alt="Abrigo visto de cima, com mesa, cama, estantes, mochila e cozinha com fogão. O banheiro tem passagem aberta para o cômodo central."
+              /></picture>
+              <div class="day-shade" aria-hidden="true"></div>
+              <div class="object-light" aria-hidden="true"></div>
+              <button
+                class="hotspot js-control"
+                type="button"
+                data-object="mesa"
+                style="--x: 57%; --y: 44%"
+                aria-pressed="false"
+                aria-controls="object-popover"
+              >
+                <span class="hotspot-mark" aria-hidden="true"></span
+                ><span class="hotspot-label">Mesa</span>
+              </button>
+              <button
+                class="hotspot js-control"
+                type="button"
+                data-object="cama"
+                style="--x: 82%; --y: 39%"
+                aria-pressed="false"
+                aria-controls="object-popover"
+              >
+                <span class="hotspot-mark" aria-hidden="true"></span
+                ><span class="hotspot-label">Cama</span>
+              </button>
+              <button
+                class="hotspot js-control"
+                type="button"
+                data-object="estoque"
+                style="--x: 33%; --y: 54%"
+                aria-pressed="false"
+                aria-controls="object-popover"
+              >
+                <span class="hotspot-mark" aria-hidden="true"></span
+                ><span class="hotspot-label">Estoque</span>
+              </button>
+              <button
+                class="hotspot js-control"
+                type="button"
+                data-object="inventario"
+                style="--x: 83%; --y: 73%"
+                aria-pressed="false"
+                aria-controls="object-popover"
+              >
+                <span class="hotspot-mark" aria-hidden="true"></span
+                ><span class="hotspot-label">Inventário</span>
+              </button>
+              <button
+                class="hotspot js-control"
+                type="button"
+                data-object="cozinha"
+                style="--x: 32%; --y: 22%"
+                aria-pressed="false"
+                aria-controls="object-popover"
+              >
+                <span class="hotspot-mark" aria-hidden="true"></span
+                ><span class="hotspot-label">Cozinha</span>
+              </button>
+            </div>
+            <div
+              id="object-popover"
+              class="object-popover"
+              role="region"
+              aria-live="polite"
+              hidden
+            >
+              <button
+                type="button"
+                class="popover-close"
+                aria-label="Fechar informação"
+              >
+                ×
+              </button>
+              <span>CONCEITO</span>
+              <h3 id="popover-title"></h3>
+              <p id="popover-description"></p>
+            </div>
+          </div>
+        </div>
+        <noscript
+          ><ul class="fallback-objects">
+            <li>
+              Mesa de trabalho: organizar pistas e preparar a próxima expedição.
+            </li>
+            <li>Cama: descansar entre as expedições.</li>
+            <li>Estoque: guardar os recursos que ficam no abrigo.</li>
+            <li>Inventário: escolher o que levar para a próxima saída.</li>
+            <li>Cozinha: preparar alimentos e manter a rotina.</li>
+          </ul></noscript
+        >
+      </section>
+
+      <section
+        class="diary chapter"
+        id="diario"
+        aria-labelledby="diary-title"
+        data-soundscape="diary"
+      >
+        <div class="section-heading">
+          <h2 class="section-title" id="diary-title">DIÁRIO</h2>
+        </div>
+        <div class="journal">
+          <picture
+            ><source
+              media="(max-width: 600px)"
+              srcset="./assets/images/diario-1000.webp" />
+            <img
+              class="journal-art"
+              src="./assets/images/diario-1536.webp"
+              width="1536"
+              height="1024"
+              loading="lazy"
+              alt="Diário aberto sobre a mesa de madeira do abrigo, iluminado pela luminária."
+          /></picture>
+          <div
+            class="journal-entry"
+            id="journal-entry"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <h3 id="entry-title">O jogo</h3>
+            <p id="entry-text">
+              Em uma cidade abandonada, um sobrevivente tenta manter sua rotina.
+              Explore em visão de cima, procure recursos e pistas e retorne ao
+              abrigo diante da ameaça noturna.
+            </p>
+          </div>
+          <div class="journal-imprint">
+            <span>STILL HUMAN</span><span>Sobre o jogo</span>
+          </div>
+          <div class="page-turn-layer" aria-hidden="true" hidden>
+            <div class="turning-leaf">
+              <div class="leaf-front"></div>
+              <div class="leaf-back"></div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="journal-controls js-control"
+          role="group"
+          aria-label="Páginas do diário"
+        >
+          <button type="button" data-page-step="-1" disabled>Anterior</button>
+          <output id="page-count" aria-label="Página atual">01 / 03</output>
+          <button type="button" data-page-step="1">Próxima</button>
+        </div>
+        <details class="journal-transcript">
+          <summary>Ler todas as páginas</summary>
+          <div>
+            <h3>O jogo</h3>
+            <p>
+              Em uma cidade abandonada, um sobrevivente tenta manter sua rotina.
+              Explore em visão de cima, procure recursos e pistas e retorne ao
+              abrigo diante da ameaça noturna.
+            </p>
+            <h3>A campanha</h3>
+            <p>
+              A campanha avança por expedições: explorar a cidade, procurar
+              recursos e pistas, voltar ao abrigo e continuar a investigação.
+            </p>
+            <h3>O projeto</h3>
+            <p>
+              Projeto individual de Guilherme Amaral, estudante de Sistemas de
+              Informação da UEA. O jogo será desenvolvido em Godot.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section
+        class="radio chapter"
+        id="radio"
+        aria-labelledby="radio-title"
+        data-soundscape="radio"
+      >
+        <div class="radio-scene" aria-hidden="true">
+          <picture
+            ><source
+              media="(max-width: 600px)"
+              srcset="./assets/images/radio-1000.webp" />
+            <img
+              src="./assets/images/radio-1536.webp"
+              width="1536"
+              height="1024"
+              loading="lazy"
+              alt=""
+          /></picture>
+          <div class="radio-shadow"></div>
+        </div>
+        <div class="radio-dial-plane js-control">
+          <button
+            class="radio-dial"
+            type="button"
+            aria-label="Girar seletor de frequência"
+            title="Girar seletor de frequência"
+          >
+            <span class="dial-pointer" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="radio-content">
+          <h2 class="section-title" id="radio-title">RÁDIO</h2>
+          <div class="tuner">
+            <div class="frequency-display">
+              <output id="frequency" aria-live="off">88.3</output
+              ><span>FM</span>
+            </div>
+            <div class="tuning-scale" aria-hidden="true">
+              <span class="tuning-needle"></span>
+            </div>
+            <label class="sr-only" for="frequency-slider"
+              >Frequência do rádio</label
+            >
+            <input
+              class="js-control"
+              id="frequency-slider"
+              type="range"
+              min="0"
+              max="2"
+              step="1"
+              value="0"
+              aria-valuetext="88,3 FM, Expedições"
+            />
+            <div
+              class="station-buttons js-control"
+              role="group"
+              aria-label="Frequências"
+            >
+              <button type="button" data-station="0" aria-pressed="true">
+                88.3</button
+              ><button type="button" data-station="1" aria-pressed="false">
+                94.6</button
+              ><button type="button" data-station="2" aria-pressed="false">
+                101.7
+              </button>
+            </div>
+            <div class="transmission" aria-live="polite" aria-atomic="true">
+              <h3 id="station-title">Expedições</h3>
+              <p id="station-text">
+                A campanha é contínua. Cada saída busca recursos e pistas; o
+                retorno ao abrigo faz parte da progressão.
+              </p>
+            </div>
+            <p class="transmission-label">Informações do jogo</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="download" id="download" aria-labelledby="download-title">
+        <div class="download-heading">
+          <span class="download-index">STILL HUMAN / JOGO</span>
+          <h2 id="download-title">DOWNLOAD</h2>
+        </div>
+        <div class="download-info">
+          <p class="download-status">Versão ainda não disponível</p>
+          <p>
+            O jogo está em desenvolvimento. Acompanhe o projeto para saber
+            quando estiver disponível.
+          </p>
+          <a
+            href="https://github.com/by-amaral/still-human"
+            class="download-link"
+            >Acompanhar no GitHub <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+
+      <footer class="project" id="projeto">
+        <div class="project-intro">
+          <p>
+            Uma campanha de sobrevivência e horror top-down inspirada em
+            <cite>Eu Sou a Lenda</cite>, de Richard Matheson.
+          </p>
+          <a
+            class="project-link"
+            href="https://github.com/by-amaral/still-human"
+            >Acompanhar o projeto</a
+          >
+        </div>
+        <details class="credits">
+          <summary>Créditos e planejamento</summary>
+          <div>
+            <p>Guilherme Amaral · Sistemas de Informação — UEA.</p>
+            <p>
+              Projeto acadêmico em produção. As interações do abrigo apresentam
+              conceitos; os sistemas do jogo ainda serão definidos e
+              implementados no Godot.
+            </p>
+            <p>
+              Ilustrações originais geradas com IA para apresentação. Diário e
+              rádio apresentam informações do projeto, sem reprodução de
+              passagens do livro. O rádio simula vozes por síntese sonora.
+            </p>
+            <p>
+              Fontes: Barlow Condensed e IBM Plex Sans, licença SIL OFL. Som
+              sintetizado originalmente para o site.
+            </p>
+            <a href="https://github.com/by-amaral/still-human/issues"
+              >Planejamento técnico (pode conter spoilers)</a
+            >
+          </div>
+        </details>
+        <div class="footer-line">
+          <span>STILL HUMAN © 2026</span><a href="#inicio">Voltar ao início</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
