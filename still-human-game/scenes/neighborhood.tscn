@@ -1,0 +1,3685 @@
+[gd_scene load_steps=113 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/surfaces/earth.png" id="1"]
+
+[ext_resource type="Texture2D" path="res://assets/surfaces/asphalt.png" id="2"]
+
+[ext_resource type="Texture2D" path="res://assets/surfaces/sidewalk.png" id="3"]
+
+[ext_resource type="Texture2D" path="res://assets/surfaces/wood.png" id="4"]
+
+[ext_resource type="Texture2D" path="res://assets/surfaces/kitchen_tile.png" id="5"]
+
+[ext_resource type="Texture2D" path="res://assets/structure/rug.svg" id="6"]
+
+[ext_resource type="Texture2D" path="res://assets/surfaces/plaster.png" id="7"]
+
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="8"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/cooking_counter.tres" id="9"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/cabinet.tres" id="10"]
+
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="11"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/lit_research.tres" id="12"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/wool_bed.tres" id="13"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/photo.tres" id="14"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/dressed_table.tres" id="15"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/chair.tres" id="16"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/turntable.tres" id="17"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/crates.tres" id="18"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/generator.tres" id="19"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/car.tres" id="20"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/rubble.tres" id="21"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/kitchen.tres" id="22"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/bed.tres" id="23"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/table.tres" id="24"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/repaired_chair.tres" id="25"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/barricade.tres" id="26"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/weeds.tres" id="27"]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="28"]
+
+[ext_resource type="PackedScene" path="res://scenes/exploration_hud.tscn" id="29"]
+
+[ext_resource type="Script" path="res://scripts/world_interaction.gd" id="30"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/armchair.tres" id="31"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/pantry.tres" id="32"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/backpack.tres" id="33"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/supplies.tres" id="34"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/boards.tres" id="35"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/bench.tres" id="36"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/bins.tres" id="37"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/bicycle.tres" id="38"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/barrel.tres" id="39"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/laundry.tres" id="40"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/lamp.tres" id="41"]
+
+[ext_resource type="Texture2D" path="res://assets/atlas/leaves.tres" id="42"]
+
+[ext_resource type="Script" path="res://scripts/home_station.gd" id="43"]
+
+[ext_resource type="Script" path="res://scripts/lamp_motion.gd" id="44"]
+
+[ext_resource type="Script" path="res://scripts/ambient_motion.gd" id="45"]
+
+[ext_resource type="Script" path="res://scripts/supplies_state.gd" id="46"]
+
+[ext_resource type="Script" path="res://scripts/pickup.gd" id="pickup_new"]
+[ext_resource type="Script" path="res://scripts/repair_window.gd" id="repair_new"]
+[ext_resource type="Script" path="res://scripts/inventory_ui.gd" id="inventory_ui_new"]
+[ext_resource type="Texture2D" path="res://assets/structure/note.svg" id="note_new"]
+[ext_resource type="Texture2D" path="res://assets/atlas/boards.tres" id="boards_new"]
+
+[sub_resource type="RectangleShape2D" id="Shape_0"]
+size = Vector2(768, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape_1"]
+size = Vector2(24, 648)
+
+[sub_resource type="RectangleShape2D" id="Shape_2"]
+size = Vector2(24, 648)
+
+[sub_resource type="RectangleShape2D" id="Shape_3"]
+size = Vector2(400, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape_4"]
+size = Vector2(208, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape_5"]
+size = Vector2(20, 190)
+
+[sub_resource type="RectangleShape2D" id="Shape_6"]
+size = Vector2(20, 190)
+
+[sub_resource type="RectangleShape2D" id="Shape_7"]
+size = Vector2(100, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_8"]
+size = Vector2(280, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_9"]
+size = Vector2(96, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_10"]
+size = Vector2(160, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_11"]
+size = Vector2(20, 66)
+
+[sub_resource type="RectangleShape2D" id="Shape_12"]
+size = Vector2(20, 98)
+
+[sub_resource type="RectangleShape2D" id="Shape_13"]
+size = Vector2(576, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape_14"]
+size = Vector2(24, 520)
+
+[sub_resource type="RectangleShape2D" id="Shape_15"]
+size = Vector2(24, 520)
+
+[sub_resource type="RectangleShape2D" id="Shape_16"]
+size = Vector2(208, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape_17"]
+size = Vector2(208, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape_18"]
+size = Vector2(20, 150)
+
+[sub_resource type="RectangleShape2D" id="Shape_19"]
+size = Vector2(208, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_20"]
+size = Vector2(154.8, 114.49565217391306)
+
+[sub_resource type="RectangleShape2D" id="Shape_21"]
+size = Vector2(61.92, 42.320610687022906)
+
+[sub_resource type="RectangleShape2D" id="Shape_22"]
+size = Vector2(123.84, 98.92235294117647)
+
+[sub_resource type="RectangleShape2D" id="Shape_23"]
+size = Vector2(79.85311475409837, 123.2)
+
+[sub_resource type="RectangleShape2D" id="Shape_24"]
+size = Vector2(53.32, 36.44274809160305)
+
+[sub_resource type="RectangleShape2D" id="Shape_25"]
+size = Vector2(120.39999999999999, 73.2439024390244)
+
+[sub_resource type="RectangleShape2D" id="Shape_26"]
+size = Vector2(34.4, 41.06666666666667)
+
+[sub_resource type="RectangleShape2D" id="Shape_27"]
+size = Vector2(34.4, 41.06666666666667)
+
+[sub_resource type="RectangleShape2D" id="Shape_28"]
+size = Vector2(73.96, 50.54961832061068)
+
+[sub_resource type="RectangleShape2D" id="Shape_29"]
+size = Vector2(94.6, 53.44862068965517)
+
+[sub_resource type="RectangleShape2D" id="Shape_30"]
+size = Vector2(94.6, 64.65648854961833)
+
+[sub_resource type="RectangleShape2D" id="Shape_31"]
+size = Vector2(68.8, 53.37004048582996)
+
+[sub_resource type="RectangleShape2D" id="Shape_32"]
+size = Vector2(80.84, 45.67427586206896)
+
+[sub_resource type="RectangleShape2D" id="Shape_33"]
+size = Vector2(104.25236842105262, 170.94)
+
+[sub_resource type="RectangleShape2D" id="Shape_34"]
+size = Vector2(96.32, 81.94452107279695)
+
+[sub_resource type="RectangleShape2D" id="Shape_35"]
+size = Vector2(110.08, 93.65088122605363)
+
+[sub_resource type="RectangleShape2D" id="Shape_36"]
+size = Vector2(94.6, 80.48122605363986)
+
+[sub_resource type="RectangleShape2D" id="Shape_37"]
+size = Vector2(127.28000000000003, 74.89950530035337)
+
+[sub_resource type="RectangleShape2D" id="Shape_38"]
+size = Vector2(64.74871080139371, 113.96000000000001)
+
+[sub_resource type="RectangleShape2D" id="Shape_39"]
+size = Vector2(104.92, 58.929151291512916)
+
+[sub_resource type="RectangleShape2D" id="Shape_40"]
+size = Vector2(39.56, 55.31887640449439)
+
+[sub_resource type="RectangleShape2D" id="Shape_41"]
+size = Vector2(86.0, 58.778625954198475)
+
+[sub_resource type="RectangleShape2D" id="Shape_42"]
+size = Vector2(63.64, 35.95634482758621)
+
+[sub_resource type="RectangleShape2D" id="Shape_43"]
+size = Vector2(2176, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_44"]
+size = Vector2(14, 1424)
+
+[sub_resource type="RectangleShape2D" id="Shape_45"]
+size = Vector2(14, 1424)
+
+[sub_resource type="RectangleShape2D" id="Shape_46"]
+size = Vector2(2176, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_47"]
+size = Vector2(14, 740)
+
+[sub_resource type="RectangleShape2D" id="Shape_48"]
+size = Vector2(380, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_49"]
+size = Vector2(400, 12)
+
+[sub_resource type="Gradient" id="WarmGradient"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="WarmTexture"]
+gradient = SubResource("WarmGradient")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="Shape_52"]
+size = Vector2(60.199999999999996, 60.9688524590164)
+
+[sub_resource type="RectangleShape2D" id="Shape_53"]
+size = Vector2(46.44, 55.06540540540541)
+
+[sub_resource type="RectangleShape2D" id="Shape_54"]
+size = Vector2(68.8, 60.1283276450512)
+
+[sub_resource type="RectangleShape2D" id="Shape_55"]
+size = Vector2(86.0, 56.161716171617165)
+
+[sub_resource type="RectangleShape2D" id="Shape_56"]
+size = Vector2(61.92, 54.11549488054608)
+
+[sub_resource type="RectangleShape2D" id="Shape_57"]
+size = Vector2(94.6, 45.65)
+
+[sub_resource type="RectangleShape2D" id="Shape_58"]
+size = Vector2(67.08, 40.76203278688524)
+
+[sub_resource type="RectangleShape2D" id="Shape_59"]
+size = Vector2(41.28, 43.25449781659388)
+
+[sub_resource type="RectangleShape2D" id="Shape_60"]
+size = Vector2(108.36000000000001, 52.29)
+
+[node name="Neighborhood" type="Node2D"]
+texture_filter = 4
+
+
+[node name="Ground" type="Node2D" parent="."]
+
+
+[node name="DryGround" type="Polygon2D" parent="Ground"]
+position = Vector2(0, 0)
+polygon = PackedVector2Array(0, 0, 2304, 0, 2304, 1536, 0, 1536)
+texture = ExtResource("1")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.77, 0.8, 0.78, 1)
+
+
+[node name="Street" type="Polygon2D" parent="Ground"]
+position = Vector2(64, 1088)
+polygon = PackedVector2Array(0, 0, 2176, 0, 2176, 320, 0, 320)
+texture = ExtResource("2")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.72, 0.79, 0.85, 1)
+
+
+[node name="NorthSidewalk" type="Polygon2D" parent="Ground"]
+position = Vector2(64, 976)
+polygon = PackedVector2Array(0, 0, 2176, 0, 2176, 112, 0, 112)
+texture = ExtResource("3")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.79, 0.84, 0.88, 1)
+
+
+[node name="SouthSidewalk" type="Polygon2D" parent="Ground"]
+position = Vector2(64, 1408)
+polygon = PackedVector2Array(0, 0, 2176, 0, 2176, 80, 0, 80)
+texture = ExtResource("3")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.79, 0.84, 0.88, 1)
+
+
+[node name="ShelterPath" type="Polygon2D" parent="Ground"]
+position = Vector2(616, 844)
+polygon = PackedVector2Array(0, 0, 112, 0, 112, 132, 0, 132)
+texture = ExtResource("3")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+
+
+[node name="NeighborPath" type="Polygon2D" parent="Ground"]
+position = Vector2(1704, 844)
+polygon = PackedVector2Array(0, 0, 112, 0, 112, 132, 0, 132)
+texture = ExtResource("3")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+
+
+[node name="SideAccess" type="Polygon2D" parent="Ground"]
+position = Vector2(960, 256)
+polygon = PackedVector2Array(0, 0, 128, 0, 128, 720, 0, 720)
+texture = ExtResource("3")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.64, 0.68, 0.68, 1)
+
+
+[node name="ShelterWood" type="Polygon2D" parent="Ground"]
+position = Vector2(192, 192)
+polygon = PackedVector2Array(0, 0, 768, 0, 768, 672, 0, 672)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.92, 0.9, 0.82, 1)
+
+
+[node name="KitchenTiles" type="Polygon2D" parent="Ground"]
+position = Vector2(216, 216)
+polygon = PackedVector2Array(0, 0, 272, 0, 272, 264, 0, 264)
+texture = ExtResource("5")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.88, 0.88, 0.81, 1)
+
+
+[node name="NeighborWood" type="Polygon2D" parent="Ground"]
+position = Vector2(1472, 320)
+polygon = PackedVector2Array(0, 0, 576, 0, 576, 544, 0, 544)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.75, 0.79, 0.76, 1)
+
+
+[node name="NeighborKitchen" type="Polygon2D" parent="Ground"]
+position = Vector2(1496, 344)
+polygon = PackedVector2Array(0, 0, 208, 0, 208, 176, 0, 176)
+texture = ExtResource("5")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.75, 0.8, 0.78, 1)
+
+
+[node name="LaneMark0" type="Polygon2D" parent="Ground"]
+position = Vector2(180, 1244)
+polygon = PackedVector2Array(0, 0, 100, 0, 100, 4, 0, 4)
+color = Color(0.48, 0.48, 0.38, 0.35)
+
+
+[node name="LaneMark1" type="Polygon2D" parent="Ground"]
+position = Vector2(420, 1244)
+polygon = PackedVector2Array(0, 0, 100, 0, 100, 4, 0, 4)
+color = Color(0.48, 0.48, 0.38, 0.35)
+
+
+[node name="LaneMark2" type="Polygon2D" parent="Ground"]
+position = Vector2(660, 1244)
+polygon = PackedVector2Array(0, 0, 100, 0, 100, 4, 0, 4)
+color = Color(0.48, 0.48, 0.38, 0.35)
+
+
+[node name="LaneMark3" type="Polygon2D" parent="Ground"]
+position = Vector2(900, 1244)
+polygon = PackedVector2Array(0, 0, 100, 0, 100, 4, 0, 4)
+color = Color(0.48, 0.48, 0.38, 0.35)
+
+
+[node name="LaneMark4" type="Polygon2D" parent="Ground"]
+position = Vector2(1140, 1244)
+polygon = PackedVector2Array(0, 0, 100, 0, 100, 4, 0, 4)
+color = Color(0.48, 0.48, 0.38, 0.35)
+
+
+[node name="LaneMark5" type="Polygon2D" parent="Ground"]
+position = Vector2(1380, 1244)
+polygon = PackedVector2Array(0, 0, 100, 0, 100, 4, 0, 4)
+color = Color(0.48, 0.48, 0.38, 0.35)
+
+
+[node name="LaneMark6" type="Polygon2D" parent="Ground"]
+position = Vector2(1620, 1244)
+polygon = PackedVector2Array(0, 0, 100, 0, 100, 4, 0, 4)
+color = Color(0.48, 0.48, 0.38, 0.35)
+
+
+[node name="LaneMark7" type="Polygon2D" parent="Ground"]
+position = Vector2(1860, 1244)
+polygon = PackedVector2Array(0, 0, 100, 0, 100, 4, 0, 4)
+color = Color(0.48, 0.48, 0.38, 0.35)
+
+
+[node name="LaneMark8" type="Polygon2D" parent="Ground"]
+position = Vector2(2100, 1244)
+polygon = PackedVector2Array(0, 0, 100, 0, 100, 4, 0, 4)
+color = Color(0.48, 0.48, 0.38, 0.35)
+
+
+[node name="Rug" type="Sprite2D" parent="Ground"]
+position = Vector2(610,632)
+texture = ExtResource("6")
+scale = Vector2(1.35, 1.35)
+modulate = Color(0.8, 0.79, 0.71, 1)
+
+
+[node name="Actors" type="Node2D" parent="."]
+y_sort_enabled = true
+
+
+[node name="ShelterNorth" type="StaticBody2D" parent="Actors"]
+position = Vector2(576.0, 216)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/ShelterNorth"]
+position = Vector2(0, -12.0)
+shape = SubResource("Shape_0")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/ShelterNorth"]
+position = Vector2(-384.0, -17)
+polygon = PackedVector2Array(0, 0, 768, 0, 768, 24, 0, 24)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/ShelterNorth"]
+position = Vector2(-384.0, -24)
+polygon = PackedVector2Array(0, 0, 768, 0, 768, 24, 0, 24)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="ShelterWest" type="StaticBody2D" parent="Actors"]
+position = Vector2(204.0, 864)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/ShelterWest"]
+position = Vector2(0, -324.0)
+shape = SubResource("Shape_1")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/ShelterWest"]
+position = Vector2(-12.0, -641)
+polygon = PackedVector2Array(0, 0, 24, 0, 24, 648, 0, 648)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/ShelterWest"]
+position = Vector2(-12.0, -648)
+polygon = PackedVector2Array(0, 0, 24, 0, 24, 648, 0, 648)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="ShelterEast" type="StaticBody2D" parent="Actors"]
+position = Vector2(948.0, 864)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/ShelterEast"]
+position = Vector2(0, -324.0)
+shape = SubResource("Shape_2")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/ShelterEast"]
+position = Vector2(-12.0, -641)
+polygon = PackedVector2Array(0, 0, 24, 0, 24, 648, 0, 648)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/ShelterEast"]
+position = Vector2(-12.0, -648)
+polygon = PackedVector2Array(0, 0, 24, 0, 24, 648, 0, 648)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="ShelterSouthLeft" type="StaticBody2D" parent="Actors"]
+position = Vector2(416.0, 864)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/ShelterSouthLeft"]
+position = Vector2(0, -12.0)
+shape = SubResource("Shape_3")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/ShelterSouthLeft"]
+position = Vector2(-200.0, -17)
+polygon = PackedVector2Array(0, 0, 400, 0, 400, 24, 0, 24)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/ShelterSouthLeft"]
+position = Vector2(-200.0, -24)
+polygon = PackedVector2Array(0, 0, 400, 0, 400, 24, 0, 24)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="ShelterSouthRight" type="StaticBody2D" parent="Actors"]
+position = Vector2(832.0, 864)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/ShelterSouthRight"]
+position = Vector2(0, -12.0)
+shape = SubResource("Shape_4")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/ShelterSouthRight"]
+position = Vector2(-104.0, -17)
+polygon = PackedVector2Array(0, 0, 208, 0, 208, 24, 0, 24)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/ShelterSouthRight"]
+position = Vector2(-104.0, -24)
+polygon = PackedVector2Array(0, 0, 208, 0, 208, 24, 0, 24)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="KitchenDivider" type="StaticBody2D" parent="Actors"]
+position = Vector2(490.0, 406)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/KitchenDivider"]
+position = Vector2(0, -95.0)
+shape = SubResource("Shape_5")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/KitchenDivider"]
+position = Vector2(-10.0, -183)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 190, 0, 190)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/KitchenDivider"]
+position = Vector2(-10.0, -190)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 190, 0, 190)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="BedroomDivider" type="StaticBody2D" parent="Actors"]
+position = Vector2(682.0, 406)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/BedroomDivider"]
+position = Vector2(0, -95.0)
+shape = SubResource("Shape_6")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/BedroomDivider"]
+position = Vector2(-10.0, -183)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 190, 0, 190)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/BedroomDivider"]
+position = Vector2(-10.0, -190)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 190, 0, 190)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="KitchenLip" type="StaticBody2D" parent="Actors"]
+position = Vector2(266.0, 490)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/KitchenLip"]
+position = Vector2(0, -10.0)
+shape = SubResource("Shape_7")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/KitchenLip"]
+position = Vector2(-50.0, -13)
+polygon = PackedVector2Array(0, 0, 100, 0, 100, 20, 0, 20)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/KitchenLip"]
+position = Vector2(-50.0, -20)
+polygon = PackedVector2Array(0, 0, 100, 0, 100, 20, 0, 20)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="StudyLip" type="StaticBody2D" parent="Actors"]
+position = Vector2(580.0, 490)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/StudyLip"]
+position = Vector2(0, -10.0)
+shape = SubResource("Shape_8")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/StudyLip"]
+position = Vector2(-140.0, -13)
+polygon = PackedVector2Array(0, 0, 280, 0, 280, 20, 0, 20)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/StudyLip"]
+position = Vector2(-140.0, -20)
+polygon = PackedVector2Array(0, 0, 280, 0, 280, 20, 0, 20)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="BedroomLip" type="StaticBody2D" parent="Actors"]
+position = Vector2(888.0, 490)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/BedroomLip"]
+position = Vector2(0, -10.0)
+shape = SubResource("Shape_9")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/BedroomLip"]
+position = Vector2(-48.0, -13)
+polygon = PackedVector2Array(0, 0, 96, 0, 96, 20, 0, 20)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/BedroomLip"]
+position = Vector2(-48.0, -20)
+polygon = PackedVector2Array(0, 0, 96, 0, 96, 20, 0, 20)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="StorageNorth" type="StaticBody2D" parent="Actors"]
+position = Vector2(296.0, 572)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/StorageNorth"]
+position = Vector2(0, -10.0)
+shape = SubResource("Shape_10")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/StorageNorth"]
+position = Vector2(-80.0, -13)
+polygon = PackedVector2Array(0, 0, 160, 0, 160, 20, 0, 20)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/StorageNorth"]
+position = Vector2(-80.0, -20)
+polygon = PackedVector2Array(0, 0, 160, 0, 160, 20, 0, 20)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="StorageRightTop" type="StaticBody2D" parent="Actors"]
+position = Vector2(386.0, 618)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/StorageRightTop"]
+position = Vector2(0, -33.0)
+shape = SubResource("Shape_11")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/StorageRightTop"]
+position = Vector2(-10.0, -59)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 66, 0, 66)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/StorageRightTop"]
+position = Vector2(-10.0, -66)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 66, 0, 66)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="StorageRightBottom" type="StaticBody2D" parent="Actors"]
+position = Vector2(386.0, 840)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/StorageRightBottom"]
+position = Vector2(0, -49.0)
+shape = SubResource("Shape_12")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/StorageRightBottom"]
+position = Vector2(-10.0, -91)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 98, 0, 98)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/StorageRightBottom"]
+position = Vector2(-10.0, -98)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 98, 0, 98)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="NeighborNorth" type="StaticBody2D" parent="Actors"]
+position = Vector2(1760.0, 344)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NeighborNorth"]
+position = Vector2(0, -12.0)
+shape = SubResource("Shape_13")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/NeighborNorth"]
+position = Vector2(-288.0, -17)
+polygon = PackedVector2Array(0, 0, 576, 0, 576, 24, 0, 24)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/NeighborNorth"]
+position = Vector2(-288.0, -24)
+polygon = PackedVector2Array(0, 0, 576, 0, 576, 24, 0, 24)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="NeighborWest" type="StaticBody2D" parent="Actors"]
+position = Vector2(1484.0, 864)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NeighborWest"]
+position = Vector2(0, -260.0)
+shape = SubResource("Shape_14")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/NeighborWest"]
+position = Vector2(-12.0, -513)
+polygon = PackedVector2Array(0, 0, 24, 0, 24, 520, 0, 520)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/NeighborWest"]
+position = Vector2(-12.0, -520)
+polygon = PackedVector2Array(0, 0, 24, 0, 24, 520, 0, 520)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="NeighborEast" type="StaticBody2D" parent="Actors"]
+position = Vector2(2036.0, 864)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NeighborEast"]
+position = Vector2(0, -260.0)
+shape = SubResource("Shape_15")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/NeighborEast"]
+position = Vector2(-12.0, -513)
+polygon = PackedVector2Array(0, 0, 24, 0, 24, 520, 0, 520)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/NeighborEast"]
+position = Vector2(-12.0, -520)
+polygon = PackedVector2Array(0, 0, 24, 0, 24, 520, 0, 520)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="NeighborSouthLeft" type="StaticBody2D" parent="Actors"]
+position = Vector2(1600.0, 864)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NeighborSouthLeft"]
+position = Vector2(0, -12.0)
+shape = SubResource("Shape_16")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/NeighborSouthLeft"]
+position = Vector2(-104.0, -17)
+polygon = PackedVector2Array(0, 0, 208, 0, 208, 24, 0, 24)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/NeighborSouthLeft"]
+position = Vector2(-104.0, -24)
+polygon = PackedVector2Array(0, 0, 208, 0, 208, 24, 0, 24)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="NeighborSouthRight" type="StaticBody2D" parent="Actors"]
+position = Vector2(1920.0, 864)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NeighborSouthRight"]
+position = Vector2(0, -12.0)
+shape = SubResource("Shape_17")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/NeighborSouthRight"]
+position = Vector2(-104.0, -17)
+polygon = PackedVector2Array(0, 0, 208, 0, 208, 24, 0, 24)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/NeighborSouthRight"]
+position = Vector2(-104.0, -24)
+polygon = PackedVector2Array(0, 0, 208, 0, 208, 24, 0, 24)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="NeighborDivider" type="StaticBody2D" parent="Actors"]
+position = Vector2(1714.0, 494)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NeighborDivider"]
+position = Vector2(0, -75.0)
+shape = SubResource("Shape_18")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/NeighborDivider"]
+position = Vector2(-10.0, -143)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 150, 0, 150)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/NeighborDivider"]
+position = Vector2(-10.0, -150)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 150, 0, 150)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="NeighborBedroomLip" type="StaticBody2D" parent="Actors"]
+position = Vector2(1920.0, 580)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NeighborBedroomLip"]
+position = Vector2(0, -10.0)
+shape = SubResource("Shape_19")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/NeighborBedroomLip"]
+position = Vector2(-104.0, -13)
+polygon = PackedVector2Array(0, 0, 208, 0, 208, 20, 0, 20)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/NeighborBedroomLip"]
+position = Vector2(-104.0, -20)
+polygon = PackedVector2Array(0, 0, 208, 0, 208, 20, 0, 20)
+texture = ExtResource("7")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="ShelterDoor" parent="Actors" instance=ExtResource("8")]
+position = Vector2(672, 852)
+display_name = "porta do abrigo"
+
+
+[node name="NeighborDoor" parent="Actors" instance=ExtResource("8")]
+position = Vector2(1760, 852)
+display_name = "porta da casa vizinha"
+
+
+[node name="KitchenCounter" type="StaticBody2D" parent="Actors"]
+position = Vector2(350, 337.5304347826087)
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("43")
+kind = "cook"
+display_name = "Preparar refeição"
+interaction_radius = 135.0
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/KitchenCounter"]
+position = Vector2(0, -53.5304347826087)
+shape = SubResource("Shape_20")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/KitchenCounter"]
+position = Vector2(0, -53.5304347826087)
+texture = ExtResource("9")
+scale = Vector2(0.6020066889632107, 0.6020066889632107)
+
+
+[node name="KitchenCupboard" type="StaticBody2D" parent="Actors"]
+position = Vector2(265, 429.78625954198475)
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("43")
+kind = "storage"
+display_name = "Examinar armário"
+interaction_radius = 135.0
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/KitchenCupboard"]
+position = Vector2(0, -19.786259541984734)
+shape = SubResource("Shape_21")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/KitchenCupboard"]
+position = Vector2(0, -19.786259541984734)
+texture = ExtResource("10")
+scale = Vector2(0.2748091603053435, 0.2748091603053435)
+
+
+[node name="ResearchBench" type="Node2D" parent="Actors"]
+position = Vector2(580, 334.2494117647059)
+script = ExtResource("11")
+display_name = "Bancada de investigação"
+description = "Lâminas limpas, notas refeitas. Neville deixou a próxima observação preparada."
+
+
+[node name="Body" type="StaticBody2D" parent="Actors/ResearchBench"]
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/ResearchBench/Body"]
+position = Vector2(0, -46.24941176470588)
+shape = SubResource("Shape_22")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/ResearchBench"]
+position = Vector2(0, -46.24941176470588)
+texture = ExtResource("12")
+scale = Vector2(0.47058823529411764, 0.47058823529411764)
+
+
+[node name="Bed" type="StaticBody2D" parent="Actors"]
+position = Vector2(850, 399.6)
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("43")
+kind = "bed"
+display_name = "Descansar"
+interaction_radius = 135.0
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/Bed"]
+position = Vector2(0, -57.599999999999994)
+shape = SubResource("Shape_23")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/Bed"]
+position = Vector2(0, -57.599999999999994)
+texture = ExtResource("13")
+scale = Vector2(0.5245901639344263, 0.5245901639344263)
+
+
+[node name="BedsideCabinet" type="Node2D" parent="Actors"]
+position = Vector2(735, 287.0381679389313)
+script = ExtResource("11")
+display_name = "Fotografia de família"
+description = "O papel perdeu a cor nas bordas. O vidro está limpo."
+
+
+[node name="Body" type="StaticBody2D" parent="Actors/BedsideCabinet"]
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/BedsideCabinet/Body"]
+position = Vector2(0, -17.038167938931295)
+shape = SubResource("Shape_24")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/BedsideCabinet"]
+position = Vector2(0, -17.038167938931295)
+texture = ExtResource("10")
+scale = Vector2(0.2366412213740458, 0.2366412213740458)
+
+
+[node name="PersonalPhoto" type="Sprite2D" parent="Actors/BedsideCabinet"]
+position = Vector2(0, -17.04)
+texture = ExtResource("14")
+scale = Vector2(0.12030075187969924, 0.12030075187969924)
+
+
+[node name="DiningTable" type="StaticBody2D" parent="Actors"]
+position = Vector2(610, 666.2439024390244)
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("43")
+kind = "eat"
+display_name = "Comer refeição"
+interaction_radius = 135.0
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/DiningTable"]
+position = Vector2(0, -34.24390243902439)
+shape = SubResource("Shape_25")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DiningTable"]
+position = Vector2(0, -34.24390243902439)
+texture = ExtResource("15")
+scale = Vector2(0.4878048780487805, 0.4878048780487805)
+
+
+[node name="ChairNear" type="StaticBody2D" parent="Actors"]
+position = Vector2(610, 739.2)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/ChairNear"]
+position = Vector2(0, -19.2)
+shape = SubResource("Shape_26")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/ChairNear"]
+position = Vector2(0, -19.2)
+texture = ExtResource("16")
+scale = Vector2(0.22598870056497175, 0.22598870056497175)
+
+
+[node name="ChairReserved" type="StaticBody2D" parent="Actors"]
+position = Vector2(610, 569.2)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/ChairReserved"]
+position = Vector2(0, -19.2)
+shape = SubResource("Shape_27")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/ChairReserved"]
+position = Vector2(0, -19.2)
+texture = ExtResource("16")
+scale = Vector2(0.22598870056497175, 0.22598870056497175)
+rotation = 3.141592653589793
+modulate = Color(0.9, 0.9, 0.85, 1)
+
+
+[node name="RecordCabinet" type="StaticBody2D" parent="Actors"]
+position = Vector2(870, 743.6335877862596)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/RecordCabinet"]
+position = Vector2(0, -23.63358778625954)
+shape = SubResource("Shape_28")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/RecordCabinet"]
+position = Vector2(0, -23.63358778625954)
+texture = ExtResource("10")
+scale = Vector2(0.3282442748091603, 0.3282442748091603)
+
+
+[node name="Turntable" type="Sprite2D" parent="Actors/RecordCabinet"]
+position = Vector2(0, -23.63)
+texture = ExtResource("17")
+scale = Vector2(0.18548387096774194, 0.18548387096774194)
+
+
+[node name="StorageCrates" type="StaticBody2D" parent="Actors"]
+position = Vector2(286, 638.9889655172414)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/StorageCrates"]
+position = Vector2(0, -24.988965517241375)
+shape = SubResource("Shape_29")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/StorageCrates"]
+position = Vector2(0, -24.988965517241375)
+texture = ExtResource("18")
+scale = Vector2(0.3793103448275862, 0.3793103448275862)
+
+
+[node name="StorageCabinet" type="StaticBody2D" parent="Actors"]
+position = Vector2(282, 798.2290076335878)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/StorageCabinet"]
+position = Vector2(0, -30.229007633587784)
+shape = SubResource("Shape_30")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/StorageCabinet"]
+position = Vector2(0, -30.229007633587784)
+texture = ExtResource("10")
+scale = Vector2(0.4198473282442748, 0.4198473282442748)
+
+
+[node name="OldGrowthMarks" type="Line2D" parent="Actors"]
+position = Vector2(370,800)
+points = PackedVector2Array(0, 0, 0, -45, -5, -45, 0, -45, 0, -28, -6, -28, 0, -28, 0, -12, -5, -12)
+width = 1.5
+default_color = Color(0.62, 0.59, 0.45, 0.7)
+
+
+[node name="OldChildChair" type="Node2D" parent="Actors"]
+position = Vector2(330, 718.48)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/OldChildChair"]
+position = Vector2(0, -12.48)
+texture = ExtResource("16")
+scale = Vector2(0.14689265536723164, 0.14689265536723164)
+modulate = Color(0.66, 0.75, 0.74, 1)
+
+
+[node name="Generator" type="StaticBody2D" parent="Actors"]
+position = Vector2(1030, 734.9522267206478)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/Generator"]
+position = Vector2(0, -24.952226720647772)
+shape = SubResource("Shape_31")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/Generator"]
+position = Vector2(0, -24.952226720647772)
+texture = ExtResource("19")
+scale = Vector2(0.32388663967611336, 0.32388663967611336)
+
+
+[node name="YardCrates" type="StaticBody2D" parent="Actors"]
+position = Vector2(1100, 411.3542068965517)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/YardCrates"]
+position = Vector2(0, -21.35420689655172)
+shape = SubResource("Shape_32")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/YardCrates"]
+position = Vector2(0, -21.35420689655172)
+texture = ExtResource("18")
+scale = Vector2(0.32413793103448274, 0.32413793103448274)
+
+
+[node name="AbandonedCar" type="StaticBody2D" parent="Actors"]
+position = Vector2(1310, 1304.92)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/AbandonedCar"]
+position = Vector2(0, -79.92)
+shape = SubResource("Shape_33")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/AbandonedCar"]
+position = Vector2(0, -79.92)
+texture = ExtResource("20")
+scale = Vector2(0.7302631578947368, 0.7302631578947368)
+
+
+[node name="StreetRubble" type="StaticBody2D" parent="Actors"]
+position = Vector2(990, 1363.311724137931)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/StreetRubble"]
+position = Vector2(0, -38.31172413793104)
+shape = SubResource("Shape_34")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/StreetRubble"]
+position = Vector2(0, -38.31172413793104)
+texture = ExtResource("21")
+scale = Vector2(0.42911877394636017, 0.42911877394636017)
+
+
+[node name="EndRubble" type="StaticBody2D" parent="Actors"]
+position = Vector2(2170, 1183.7848275862068)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/EndRubble"]
+position = Vector2(0, -43.78482758620689)
+shape = SubResource("Shape_35")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/EndRubble"]
+position = Vector2(0, -43.78482758620689)
+texture = ExtResource("21")
+scale = Vector2(0.4904214559386973, 0.4904214559386973)
+
+
+[node name="WestRubble" type="StaticBody2D" parent="Actors"]
+position = Vector2(165, 1227.6275862068965)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/WestRubble"]
+position = Vector2(0, -37.62758620689655)
+shape = SubResource("Shape_36")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/WestRubble"]
+position = Vector2(0, -37.62758620689655)
+texture = ExtResource("21")
+scale = Vector2(0.421455938697318, 0.421455938697318)
+
+
+[node name="NeighborKitchenCounter" type="StaticBody2D" parent="Actors"]
+position = Vector2(1595, 435.01795053003536)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NeighborKitchenCounter"]
+position = Vector2(0, -35.017950530035336)
+shape = SubResource("Shape_37")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/NeighborKitchenCounter"]
+position = Vector2(0, -35.017950530035336)
+texture = ExtResource("22")
+scale = Vector2(0.5229681978798587, 0.5229681978798587)
+modulate = Color(0.83, 0.88, 0.89, 1)
+
+
+[node name="NeighborBed" type="StaticBody2D" parent="Actors"]
+position = Vector2(1930, 503.28)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NeighborBed"]
+position = Vector2(0, -53.28)
+shape = SubResource("Shape_38")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/NeighborBed"]
+position = Vector2(0, -53.28)
+texture = ExtResource("23")
+scale = Vector2(0.5156794425087108, 0.5156794425087108)
+modulate = Color(0.8, 0.87, 0.91, 1)
+
+
+[node name="NeighborTable" type="StaticBody2D" parent="Actors"]
+position = Vector2(1578, 685.5512915129151)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NeighborTable"]
+position = Vector2(0, -27.551291512915128)
+shape = SubResource("Shape_39")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/NeighborTable"]
+position = Vector2(0, -27.551291512915128)
+texture = ExtResource("24")
+scale = Vector2(0.45018450184501846, 0.45018450184501846)
+
+
+[node name="RepairedChair" type="Node2D" parent="Actors"]
+position = Vector2(1640, 755.8633707865168)
+script = ExtResource("11")
+display_name = "Cadeira reparada"
+description = "Uma ripa nova, tecido costurado à mão. Alguém consertou esta cadeira com cuidado."
+
+
+[node name="Body" type="StaticBody2D" parent="Actors/RepairedChair"]
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/RepairedChair/Body"]
+position = Vector2(0, -25.863370786516857)
+shape = SubResource("Shape_40")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/RepairedChair"]
+position = Vector2(0, -25.863370786516857)
+texture = ExtResource("25")
+scale = Vector2(0.25842696629213485, 0.25842696629213485)
+
+
+[node name="NeighborShelf" type="StaticBody2D" parent="Actors"]
+position = Vector2(1960, 727.4809160305343)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NeighborShelf"]
+position = Vector2(0, -27.480916030534353)
+shape = SubResource("Shape_41")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/NeighborShelf"]
+position = Vector2(0, -27.480916030534353)
+texture = ExtResource("10")
+scale = Vector2(0.3816793893129771, 0.3816793893129771)
+
+
+[node name="NeighborCrates" type="StaticBody2D" parent="Actors"]
+position = Vector2(1920, 796.8107586206896)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NeighborCrates"]
+position = Vector2(0, -16.810758620689654)
+shape = SubResource("Shape_42")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/NeighborCrates"]
+position = Vector2(0, -16.810758620689654)
+texture = ExtResource("18")
+scale = Vector2(0.25517241379310346, 0.25517241379310346)
+
+
+[node name="ShelterWindow" type="Node2D" parent="Actors"]
+position = Vector2(450, 238)
+display_name = "Reforçar janela"
+interaction_radius = 135.0
+
+script = ExtResource("repair_new")
+window_id = "shelter_north_window"
+
+[node name="Art" type="Sprite2D" parent="Actors/ShelterWindow"]
+position = Vector2(0, -33.334411764705884)
+texture = ExtResource("26")
+scale = Vector2(0.3602941176470588, 0.3602941176470588)
+
+
+[node name="BedroomWindow" type="Node2D" parent="Actors"]
+position = Vector2(810, 238.3344117647059)
+script = ExtResource("43")
+kind = "window"
+display_name = "Reforçar janela"
+interaction_radius = 135.0
+
+
+[node name="Art" type="Sprite2D" parent="Actors/BedroomWindow"]
+position = Vector2(0, -33.334411764705884)
+texture = ExtResource("26")
+scale = Vector2(0.3602941176470588, 0.3602941176470588)
+
+
+[node name="NeighborWindow" type="Node2D" parent="Actors"]
+position = Vector2(1900, 365.33441176470586)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/NeighborWindow"]
+position = Vector2(0, -33.334411764705884)
+texture = ExtResource("26")
+scale = Vector2(0.3602941176470588, 0.3602941176470588)
+
+
+[node name="NorthFence" type="StaticBody2D" parent="Actors"]
+position = Vector2(1152.0, 78)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NorthFence"]
+position = Vector2(0, -7.0)
+shape = SubResource("Shape_43")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/NorthFence"]
+position = Vector2(-1088.0, -7)
+polygon = PackedVector2Array(0, 0, 2176, 0, 2176, 14, 0, 14)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/NorthFence"]
+position = Vector2(-1088.0, -14)
+polygon = PackedVector2Array(0, 0, 2176, 0, 2176, 14, 0, 14)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="NorthFencePost0" type="Polygon2D" parent="Actors"]
+position = Vector2(64, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost1" type="Polygon2D" parent="Actors"]
+position = Vector2(120, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost2" type="Polygon2D" parent="Actors"]
+position = Vector2(176, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost3" type="Polygon2D" parent="Actors"]
+position = Vector2(232, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost4" type="Polygon2D" parent="Actors"]
+position = Vector2(288, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost5" type="Polygon2D" parent="Actors"]
+position = Vector2(344, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost6" type="Polygon2D" parent="Actors"]
+position = Vector2(400, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost7" type="Polygon2D" parent="Actors"]
+position = Vector2(456, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost8" type="Polygon2D" parent="Actors"]
+position = Vector2(512, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost9" type="Polygon2D" parent="Actors"]
+position = Vector2(568, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost10" type="Polygon2D" parent="Actors"]
+position = Vector2(624, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost11" type="Polygon2D" parent="Actors"]
+position = Vector2(680, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost12" type="Polygon2D" parent="Actors"]
+position = Vector2(736, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost13" type="Polygon2D" parent="Actors"]
+position = Vector2(792, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost14" type="Polygon2D" parent="Actors"]
+position = Vector2(848, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost15" type="Polygon2D" parent="Actors"]
+position = Vector2(904, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost16" type="Polygon2D" parent="Actors"]
+position = Vector2(960, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost17" type="Polygon2D" parent="Actors"]
+position = Vector2(1016, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost18" type="Polygon2D" parent="Actors"]
+position = Vector2(1072, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost19" type="Polygon2D" parent="Actors"]
+position = Vector2(1128, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost20" type="Polygon2D" parent="Actors"]
+position = Vector2(1184, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost21" type="Polygon2D" parent="Actors"]
+position = Vector2(1240, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost22" type="Polygon2D" parent="Actors"]
+position = Vector2(1296, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost23" type="Polygon2D" parent="Actors"]
+position = Vector2(1352, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost24" type="Polygon2D" parent="Actors"]
+position = Vector2(1408, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost25" type="Polygon2D" parent="Actors"]
+position = Vector2(1464, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost26" type="Polygon2D" parent="Actors"]
+position = Vector2(1520, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost27" type="Polygon2D" parent="Actors"]
+position = Vector2(1576, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost28" type="Polygon2D" parent="Actors"]
+position = Vector2(1632, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost29" type="Polygon2D" parent="Actors"]
+position = Vector2(1688, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost30" type="Polygon2D" parent="Actors"]
+position = Vector2(1744, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost31" type="Polygon2D" parent="Actors"]
+position = Vector2(1800, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost32" type="Polygon2D" parent="Actors"]
+position = Vector2(1856, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost33" type="Polygon2D" parent="Actors"]
+position = Vector2(1912, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost34" type="Polygon2D" parent="Actors"]
+position = Vector2(1968, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost35" type="Polygon2D" parent="Actors"]
+position = Vector2(2024, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost36" type="Polygon2D" parent="Actors"]
+position = Vector2(2080, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost37" type="Polygon2D" parent="Actors"]
+position = Vector2(2136, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="NorthFencePost38" type="Polygon2D" parent="Actors"]
+position = Vector2(2192, 61)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFence" type="StaticBody2D" parent="Actors"]
+position = Vector2(71.0, 1488)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/WestFence"]
+position = Vector2(0, -712.0)
+shape = SubResource("Shape_44")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/WestFence"]
+position = Vector2(-7.0, -1417)
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 1424, 0, 1424)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/WestFence"]
+position = Vector2(-7.0, -1424)
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 1424, 0, 1424)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="WestFencePost0" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 64)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost1" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 120)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost2" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 176)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost3" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 232)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost4" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 288)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost5" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 344)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost6" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 400)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost7" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 456)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost8" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 512)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost9" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 568)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost10" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 624)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost11" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 680)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost12" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 736)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost13" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 792)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost14" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 848)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost15" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 904)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost16" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 960)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost17" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 1016)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost18" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 1072)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost19" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 1128)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost20" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 1184)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost21" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 1240)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost22" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 1296)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost23" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 1352)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost24" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 1408)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="WestFencePost25" type="Polygon2D" parent="Actors"]
+position = Vector2(61, 1464)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFence" type="StaticBody2D" parent="Actors"]
+position = Vector2(2233.0, 1488)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/EastFence"]
+position = Vector2(0, -712.0)
+shape = SubResource("Shape_45")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/EastFence"]
+position = Vector2(-7.0, -1417)
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 1424, 0, 1424)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/EastFence"]
+position = Vector2(-7.0, -1424)
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 1424, 0, 1424)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="EastFencePost0" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 64)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost1" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 120)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost2" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 176)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost3" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 232)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost4" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 288)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost5" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 344)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost6" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 400)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost7" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 456)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost8" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 512)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost9" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 568)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost10" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 624)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost11" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 680)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost12" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 736)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost13" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 792)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost14" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 848)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost15" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 904)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost16" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 960)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost17" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 1016)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost18" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 1072)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost19" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 1128)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost20" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 1184)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost21" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 1240)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost22" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 1296)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost23" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 1352)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost24" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 1408)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="EastFencePost25" type="Polygon2D" parent="Actors"]
+position = Vector2(2223, 1464)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFence" type="StaticBody2D" parent="Actors"]
+position = Vector2(1152.0, 1488)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/SouthFence"]
+position = Vector2(0, -7.0)
+shape = SubResource("Shape_46")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/SouthFence"]
+position = Vector2(-1088.0, -7)
+polygon = PackedVector2Array(0, 0, 2176, 0, 2176, 14, 0, 14)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/SouthFence"]
+position = Vector2(-1088.0, -14)
+polygon = PackedVector2Array(0, 0, 2176, 0, 2176, 14, 0, 14)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="SouthFencePost0" type="Polygon2D" parent="Actors"]
+position = Vector2(64, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost1" type="Polygon2D" parent="Actors"]
+position = Vector2(120, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost2" type="Polygon2D" parent="Actors"]
+position = Vector2(176, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost3" type="Polygon2D" parent="Actors"]
+position = Vector2(232, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost4" type="Polygon2D" parent="Actors"]
+position = Vector2(288, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost5" type="Polygon2D" parent="Actors"]
+position = Vector2(344, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost6" type="Polygon2D" parent="Actors"]
+position = Vector2(400, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost7" type="Polygon2D" parent="Actors"]
+position = Vector2(456, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost8" type="Polygon2D" parent="Actors"]
+position = Vector2(512, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost9" type="Polygon2D" parent="Actors"]
+position = Vector2(568, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost10" type="Polygon2D" parent="Actors"]
+position = Vector2(624, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost11" type="Polygon2D" parent="Actors"]
+position = Vector2(680, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost12" type="Polygon2D" parent="Actors"]
+position = Vector2(736, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost13" type="Polygon2D" parent="Actors"]
+position = Vector2(792, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost14" type="Polygon2D" parent="Actors"]
+position = Vector2(848, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost15" type="Polygon2D" parent="Actors"]
+position = Vector2(904, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost16" type="Polygon2D" parent="Actors"]
+position = Vector2(960, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost17" type="Polygon2D" parent="Actors"]
+position = Vector2(1016, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost18" type="Polygon2D" parent="Actors"]
+position = Vector2(1072, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost19" type="Polygon2D" parent="Actors"]
+position = Vector2(1128, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost20" type="Polygon2D" parent="Actors"]
+position = Vector2(1184, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost21" type="Polygon2D" parent="Actors"]
+position = Vector2(1240, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost22" type="Polygon2D" parent="Actors"]
+position = Vector2(1296, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost23" type="Polygon2D" parent="Actors"]
+position = Vector2(1352, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost24" type="Polygon2D" parent="Actors"]
+position = Vector2(1408, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost25" type="Polygon2D" parent="Actors"]
+position = Vector2(1464, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost26" type="Polygon2D" parent="Actors"]
+position = Vector2(1520, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost27" type="Polygon2D" parent="Actors"]
+position = Vector2(1576, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost28" type="Polygon2D" parent="Actors"]
+position = Vector2(1632, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost29" type="Polygon2D" parent="Actors"]
+position = Vector2(1688, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost30" type="Polygon2D" parent="Actors"]
+position = Vector2(1744, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost31" type="Polygon2D" parent="Actors"]
+position = Vector2(1800, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost32" type="Polygon2D" parent="Actors"]
+position = Vector2(1856, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost33" type="Polygon2D" parent="Actors"]
+position = Vector2(1912, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost34" type="Polygon2D" parent="Actors"]
+position = Vector2(1968, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost35" type="Polygon2D" parent="Actors"]
+position = Vector2(2024, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost36" type="Polygon2D" parent="Actors"]
+position = Vector2(2080, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost37" type="Polygon2D" parent="Actors"]
+position = Vector2(2136, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="SouthFencePost38" type="Polygon2D" parent="Actors"]
+position = Vector2(2192, 1471)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFence" type="StaticBody2D" parent="Actors"]
+position = Vector2(1167.0, 940)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/YardFence"]
+position = Vector2(0, -370.0)
+shape = SubResource("Shape_47")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/YardFence"]
+position = Vector2(-7.0, -733)
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 740, 0, 740)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/YardFence"]
+position = Vector2(-7.0, -740)
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 740, 0, 740)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="YardFencePost0" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 200)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFencePost1" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 256)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFencePost2" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 312)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFencePost3" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 368)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFencePost4" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 424)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFencePost5" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 480)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFencePost6" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 536)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFencePost7" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 592)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFencePost8" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 648)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFencePost9" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 704)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFencePost10" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 760)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFencePost11" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 816)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFencePost12" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 872)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="YardFencePost13" type="Polygon2D" parent="Actors"]
+position = Vector2(1157, 928)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceLeft" type="StaticBody2D" parent="Actors"]
+position = Vector2(382.0, 944)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/FrontFenceLeft"]
+position = Vector2(0, -6.0)
+shape = SubResource("Shape_48")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/FrontFenceLeft"]
+position = Vector2(-190.0, -5)
+polygon = PackedVector2Array(0, 0, 380, 0, 380, 12, 0, 12)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/FrontFenceLeft"]
+position = Vector2(-190.0, -12)
+polygon = PackedVector2Array(0, 0, 380, 0, 380, 12, 0, 12)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="FrontFenceLeftPost0" type="Polygon2D" parent="Actors"]
+position = Vector2(192, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceLeftPost1" type="Polygon2D" parent="Actors"]
+position = Vector2(248, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceLeftPost2" type="Polygon2D" parent="Actors"]
+position = Vector2(304, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceLeftPost3" type="Polygon2D" parent="Actors"]
+position = Vector2(360, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceLeftPost4" type="Polygon2D" parent="Actors"]
+position = Vector2(416, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceLeftPost5" type="Polygon2D" parent="Actors"]
+position = Vector2(472, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceLeftPost6" type="Polygon2D" parent="Actors"]
+position = Vector2(528, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceRight" type="StaticBody2D" parent="Actors"]
+position = Vector2(972.0, 944)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/FrontFenceRight"]
+position = Vector2(0, -6.0)
+shape = SubResource("Shape_49")
+
+
+[node name="Edge" type="Polygon2D" parent="Actors/FrontFenceRight"]
+position = Vector2(-200.0, -5)
+polygon = PackedVector2Array(0, 0, 400, 0, 400, 12, 0, 12)
+color = Color(0.16, 0.18, 0.17, 1)
+
+
+[node name="WallTop" type="Polygon2D" parent="Actors/FrontFenceRight"]
+position = Vector2(-200.0, -12)
+polygon = PackedVector2Array(0, 0, 400, 0, 400, 12, 0, 12)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.76, 0.77, 0.73, 1)
+
+
+[node name="FrontFenceRightPost0" type="Polygon2D" parent="Actors"]
+position = Vector2(772, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceRightPost1" type="Polygon2D" parent="Actors"]
+position = Vector2(828, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceRightPost2" type="Polygon2D" parent="Actors"]
+position = Vector2(884, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceRightPost3" type="Polygon2D" parent="Actors"]
+position = Vector2(940, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceRightPost4" type="Polygon2D" parent="Actors"]
+position = Vector2(996, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceRightPost5" type="Polygon2D" parent="Actors"]
+position = Vector2(1052, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceRightPost6" type="Polygon2D" parent="Actors"]
+position = Vector2(1108, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="FrontFenceRightPost7" type="Polygon2D" parent="Actors"]
+position = Vector2(1164, 929)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 18, 0, 18)
+texture = ExtResource("4")
+texture_repeat = 3
+texture_scale = Vector2(3.0, 3.0)
+color = Color(0.63, 0.65, 0.59, 1)
+
+
+[node name="DryWeeds0" type="Node2D" parent="Actors"]
+position = Vector2(135, 252.4039097744361)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds0"]
+position = Vector2(0, -22.403909774436087)
+texture = ExtResource("27")
+scale = Vector2(0.23308270676691728, 0.23308270676691728)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds1" type="Node2D" parent="Actors"]
+position = Vector2(125, 799.5130827067669)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds1"]
+position = Vector2(0, -19.513082706766916)
+texture = ExtResource("27")
+scale = Vector2(0.20300751879699247, 0.20300751879699247)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds2" type="Node2D" parent="Actors"]
+position = Vector2(1100, 280.29473684210524)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds2"]
+position = Vector2(0, -25.29473684210526)
+texture = ExtResource("27")
+scale = Vector2(0.2631578947368421, 0.2631578947368421)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds3" type="Node2D" parent="Actors"]
+position = Vector2(1100, 528.7903759398496)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds3"]
+position = Vector2(0, -18.79037593984962)
+texture = ExtResource("27")
+scale = Vector2(0.19548872180451127, 0.19548872180451127)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds4" type="Node2D" parent="Actors"]
+position = Vector2(1130, 896.6812030075188)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds4"]
+position = Vector2(0, -21.681203007518793)
+texture = ExtResource("27")
+scale = Vector2(0.22556390977443608, 0.22556390977443608)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds5" type="Node2D" parent="Actors"]
+position = Vector2(1280, 879.630977443609)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds5"]
+position = Vector2(0, -29.63097744360902)
+texture = ExtResource("27")
+scale = Vector2(0.3082706766917293, 0.3082706766917293)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds6" type="Node2D" parent="Actors"]
+position = Vector2(1380, 443.8493233082707)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds6"]
+position = Vector2(0, -23.849323308270677)
+texture = ExtResource("27")
+scale = Vector2(0.24812030075187969, 0.24812030075187969)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds7" type="Node2D" parent="Actors"]
+position = Vector2(2130, 407.46285714285716)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds7"]
+position = Vector2(0, -27.46285714285714)
+texture = ExtResource("27")
+scale = Vector2(0.2857142857142857, 0.2857142857142857)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds8" type="Node2D" parent="Actors"]
+position = Vector2(2130, 783.8493233082706)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds8"]
+position = Vector2(0, -23.849323308270677)
+texture = ExtResource("27")
+scale = Vector2(0.24812030075187969, 0.24812030075187969)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds9" type="Node2D" parent="Actors"]
+position = Vector2(2080, 998.7903759398496)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds9"]
+position = Vector2(0, -18.79037593984962)
+texture = ExtResource("27")
+scale = Vector2(0.19548872180451127, 0.19548872180451127)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds10" type="Node2D" parent="Actors"]
+position = Vector2(400, 1445.1768421052632)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds10"]
+position = Vector2(0, -15.176842105263157)
+texture = ExtResource("27")
+scale = Vector2(0.15789473684210525, 0.15789473684210525)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds11" type="Node2D" parent="Actors"]
+position = Vector2(1730, 1453.0676691729323)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds11"]
+position = Vector2(0, -18.06766917293233)
+texture = ExtResource("27")
+scale = Vector2(0.18796992481203006, 0.18796992481203006)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds12" type="Node2D" parent="Actors"]
+position = Vector2(1060, 1375.1768421052632)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds12"]
+position = Vector2(0, -15.176842105263157)
+texture = ExtResource("27")
+scale = Vector2(0.15789473684210525, 0.15789473684210525)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds13" type="Node2D" parent="Actors"]
+position = Vector2(160, 1334.4541353383458)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds13"]
+position = Vector2(0, -14.454135338345864)
+texture = ExtResource("27")
+scale = Vector2(0.15037593984962405, 0.15037593984962405)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds14" type="Node2D" parent="Actors"]
+position = Vector2(1220, 1113.0087218045112)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds14"]
+position = Vector2(0, -13.008721804511277)
+texture = ExtResource("27")
+scale = Vector2(0.13533834586466165, 0.13533834586466165)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="DryWeeds15" type="Node2D" parent="Actors"]
+position = Vector2(2100, 1336.6222556390978)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/DryWeeds15"]
+position = Vector2(0, -16.622255639097745)
+texture = ExtResource("27")
+scale = Vector2(0.17293233082706766, 0.17293233082706766)
+modulate = Color(0.7, 0.74, 0.69, 0.9)
+
+
+[node name="Player" parent="Actors" instance=ExtResource("28")]
+position = Vector2(720,760)
+
+
+[node name="Lights" type="Node2D" parent="."]
+
+
+[node name="LivingLamp" type="PointLight2D" parent="Lights"]
+position = Vector2(610, 610)
+texture = SubResource("WarmTexture")
+texture_scale = 0.85
+color = Color(1, 0.74, 0.43, 1)
+energy = 0.48
+
+script = ExtResource("44")
+
+
+[node name="ResearchLamp" type="PointLight2D" parent="Lights"]
+position = Vector2(580, 290)
+texture = SubResource("WarmTexture")
+texture_scale = 0.65
+color = Color(1, 0.74, 0.43, 1)
+energy = 0.5
+
+script = ExtResource("44")
+
+
+[node name="BedroomLamp" type="PointLight2D" parent="Lights"]
+position = Vector2(737, 285)
+texture = SubResource("WarmTexture")
+texture_scale = 0.58
+color = Color(1, 0.74, 0.43, 1)
+energy = 0.36
+
+script = ExtResource("44")
+
+
+[node name="NeighborWindowLight" type="PointLight2D" parent="Lights"]
+position = Vector2(1810, 610)
+texture = SubResource("WarmTexture")
+texture_scale = 0.7
+color = Color(1, 0.74, 0.43, 1)
+energy = 0.16
+
+script = ExtResource("44")
+
+
+[node name="Ambient" type="CanvasModulate" parent="."]
+color = Color(0.8, 0.85, 0.92, 1)
+
+
+[node name="HUD" parent="." instance=ExtResource("29")]
+
+
+[node name="Interaction" type="Node" parent="."]
+script = ExtResource("30")
+player_path = NodePath("../Actors/Player")
+hud_path = NodePath("../HUD")
+
+
+[node name="Armchair" type="StaticBody2D" parent="Actors"]
+position = Vector2(800, 608.5049180327869)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/Armchair"]
+position = Vector2(0, -28.504918032786883)
+shape = SubResource("Shape_52")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/Armchair"]
+position = Vector2(0, -28.504918032786883)
+texture = ExtResource("31")
+scale = Vector2(0.28688524590163933, 0.28688524590163933)
+
+
+[node name="Pantry" type="StaticBody2D" parent="Actors"]
+position = Vector2(420, 421.7448648648649)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/Pantry"]
+position = Vector2(0, -25.744864864864866)
+shape = SubResource("Shape_53")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/Pantry"]
+position = Vector2(0, -25.744864864864866)
+texture = ExtResource("32")
+scale = Vector2(0.24324324324324326, 0.24324324324324326)
+
+
+[node name="Backpack" type="Node2D" parent="Actors"]
+position = Vector2(430, 794.4252140077821)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/Backpack"]
+position = Vector2(0, -14.4252140077821)
+texture = ExtResource("33")
+scale = Vector2(0.14785992217898833, 0.14785992217898833)
+
+
+[node name="Supplies" type="StaticBody2D" parent="Actors"]
+position = Vector2(290, 728.1119453924915)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/Supplies"]
+position = Vector2(0, -28.111945392491467)
+shape = SubResource("Shape_54")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/Supplies"]
+position = Vector2(0, -28.111945392491467)
+texture = ExtResource("34")
+scale = Vector2(0.27303754266211605, 0.27303754266211605)
+
+
+[node name="YardBoards" type="Node2D" parent="Actors"]
+position = Vector2(1060, 546.2574257425742)
+display_name = "Recolher tábuas"
+interaction_radius = 135.0
+
+script = ExtResource("pickup_new")
+item_id = "wood"
+initial_amount = 2
+instance_id = "yard_boards_a"
+
+[node name="Body" type="StaticBody2D" parent="Actors/YardBoards"]
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/YardBoards/Body"]
+position = Vector2(0, -26.257425742574256)
+shape = SubResource("Shape_55")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/YardBoards"]
+position = Vector2(0, -26.257425742574256)
+texture = ExtResource("35")
+scale = Vector2(0.33003300330033003, 0.33003300330033003)
+
+
+[node name="NeighborFood" type="Node2D" parent="Actors"]
+position = Vector2(1820, 445.30075085324233)
+display_name = "Recolher mantimentos"
+interaction_radius = 135.0
+
+script = ExtResource("pickup_new")
+item_id = "food"
+initial_amount = 2
+instance_id = "neighbor_food_a"
+
+[node name="Body" type="StaticBody2D" parent="Actors/NeighborFood"]
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/NeighborFood/Body"]
+position = Vector2(0, -25.30075085324232)
+shape = SubResource("Shape_56")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/NeighborFood"]
+position = Vector2(0, -25.30075085324232)
+texture = ExtResource("34")
+scale = Vector2(0.24573378839590443, 0.24573378839590443)
+
+
+[node name="YardBench" type="StaticBody2D" parent="Actors"]
+position = Vector2(1070, 871.3428571428572)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/YardBench"]
+position = Vector2(0, -21.34285714285714)
+shape = SubResource("Shape_57")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/YardBench"]
+position = Vector2(0, -21.34285714285714)
+texture = ExtResource("36")
+scale = Vector2(0.35714285714285715, 0.35714285714285715)
+
+
+[node name="Bins" type="StaticBody2D" parent="Actors"]
+position = Vector2(1430, 959.0575737704918)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/Bins"]
+position = Vector2(0, -19.057573770491803)
+shape = SubResource("Shape_58")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/Bins"]
+position = Vector2(0, -19.057573770491803)
+texture = ExtResource("37")
+scale = Vector2(0.25573770491803277, 0.25573770491803277)
+
+
+[node name="Bicycle" type="Node2D" parent="Actors"]
+position = Vector2(1540, 942.2991639871383)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/Bicycle"]
+position = Vector2(0, -22.29916398713826)
+texture = ExtResource("38")
+scale = Vector2(0.36012861736334406, 0.36012861736334406)
+
+
+[node name="Barrel" type="StaticBody2D" parent="Actors"]
+position = Vector2(1110, 660.2228820960698)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/Barrel"]
+position = Vector2(0, -20.222882096069867)
+shape = SubResource("Shape_59")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/Barrel"]
+position = Vector2(0, -20.222882096069867)
+texture = ExtResource("39")
+scale = Vector2(0.2096069868995633, 0.2096069868995633)
+
+
+[node name="Laundry" type="Node2D" parent="Actors"]
+position = Vector2(1280, 777.1476510067114)
+
+script = ExtResource("45")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/Laundry"]
+position = Vector2(0, -37.14765100671141)
+texture = ExtResource("40")
+scale = Vector2(0.5033557046979866, 0.5033557046979866)
+
+
+[node name="StreetBench" type="StaticBody2D" parent="Actors"]
+position = Vector2(1820, 1454.4472727272728)
+collision_layer = 1
+collision_mask = 2
+
+
+[node name="Collision" type="CollisionShape2D" parent="Actors/StreetBench"]
+position = Vector2(0, -24.447272727272725)
+shape = SubResource("Shape_60")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/StreetBench"]
+position = Vector2(0, -24.447272727272725)
+texture = ExtResource("36")
+scale = Vector2(0.4090909090909091, 0.4090909090909091)
+
+
+[node name="YardLamp" type="Node2D" parent="Actors"]
+position = Vector2(1070, 833.9950684931507)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/YardLamp"]
+position = Vector2(0, -8.995068493150685)
+texture = ExtResource("41")
+scale = Vector2(0.1095890410958904, 0.1095890410958904)
+
+
+[node name="ReadingLamp" type="Node2D" parent="Actors"]
+position = Vector2(875, 718.2454794520548)
+
+
+[node name="Art" type="Sprite2D" parent="Actors/ReadingLamp"]
+position = Vector2(0, -8.245479452054793)
+texture = ExtResource("41")
+scale = Vector2(0.1004566210045662, 0.1004566210045662)
+
+
+[node name="WindLeaves0" type="Node2D" parent="Actors"]
+position = Vector2(760, 971.9525773195876)
+
+script = ExtResource("45")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/WindLeaves0"]
+position = Vector2(0, -21.95257731958763)
+texture = ExtResource("42")
+scale = Vector2(0.22336769759450173, 0.22336769759450173)
+modulate = Color(0.65, 0.7, 0.64, 0.7)
+
+
+[node name="WindLeaves1" type="Node2D" parent="Actors"]
+position = Vector2(1400, 1101.9525773195876)
+
+script = ExtResource("45")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/WindLeaves1"]
+position = Vector2(0, -21.95257731958763)
+texture = ExtResource("42")
+scale = Vector2(0.22336769759450173, 0.22336769759450173)
+modulate = Color(0.65, 0.7, 0.64, 0.7)
+
+
+[node name="WindLeaves2" type="Node2D" parent="Actors"]
+position = Vector2(1680, 1311.9525773195876)
+
+script = ExtResource("45")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/WindLeaves2"]
+position = Vector2(0, -21.95257731958763)
+texture = ExtResource("42")
+scale = Vector2(0.22336769759450173, 0.22336769759450173)
+modulate = Color(0.65, 0.7, 0.64, 0.7)
+
+
+[node name="WindLeaves3" type="Node2D" parent="Actors"]
+position = Vector2(1910, 1011.9525773195876)
+
+script = ExtResource("45")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/WindLeaves3"]
+position = Vector2(0, -21.95257731958763)
+texture = ExtResource("42")
+scale = Vector2(0.22336769759450173, 0.22336769759450173)
+modulate = Color(0.65, 0.7, 0.64, 0.7)
+
+
+[node name="WindLeaves4" type="Node2D" parent="Actors"]
+position = Vector2(400, 1181.9525773195876)
+
+script = ExtResource("45")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/WindLeaves4"]
+position = Vector2(0, -21.95257731958763)
+texture = ExtResource("42")
+scale = Vector2(0.22336769759450173, 0.22336769759450173)
+modulate = Color(0.65, 0.7, 0.64, 0.7)
+
+
+[node name="WindLeaves5" type="Node2D" parent="Actors"]
+position = Vector2(1050, 1221.9525773195876)
+
+script = ExtResource("45")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/WindLeaves5"]
+position = Vector2(0, -21.95257731958763)
+texture = ExtResource("42")
+scale = Vector2(0.22336769759450173, 0.22336769759450173)
+modulate = Color(0.65, 0.7, 0.64, 0.7)
+
+
+[node name="WindLeaves6" type="Node2D" parent="Actors"]
+position = Vector2(1440, 791.9525773195876)
+
+script = ExtResource("45")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/WindLeaves6"]
+position = Vector2(0, -21.95257731958763)
+texture = ExtResource("42")
+scale = Vector2(0.22336769759450173, 0.22336769759450173)
+modulate = Color(0.65, 0.7, 0.64, 0.7)
+
+
+[node name="WindLeaves7" type="Node2D" parent="Actors"]
+position = Vector2(2030, 1421.9525773195876)
+
+script = ExtResource("45")
+
+
+[node name="Art" type="Sprite2D" parent="Actors/WindLeaves7"]
+position = Vector2(0, -21.95257731958763)
+texture = ExtResource("42")
+scale = Vector2(0.22336769759450173, 0.22336769759450173)
+modulate = Color(0.65, 0.7, 0.64, 0.7)
+
+
+
+[node name="InventoryUI" type="CanvasLayer" parent="."]
+script = ExtResource("inventory_ui_new")
+[node name="StreetBoards" type="Node2D" parent="Actors"]
+position = Vector2(1540, 1000)
+script = ExtResource("pickup_new")
+instance_id = "street_boards_b"
+item_id = "wood"
+initial_amount = 4
+[node name="Art" type="Sprite2D" parent="Actors/StreetBoards"]
+texture = ExtResource("boards_new")
+scale = Vector2(0.23, 0.23)
+[node name="NeighborNote" type="Node2D" parent="Actors"]
+position = Vector2(1800, 700)
+script = ExtResource("pickup_new")
+instance_id = "neighbor_note_a"
+item_id = "neighbor_note"
+initial_amount = 1
+[node name="Art" type="Sprite2D" parent="Actors/NeighborNote"]
+texture = ExtResource("note_new")
+scale = Vector2(0.6, 0.6)
+[node name="ExtraBoards" type="Sprite2D" parent="Actors/ShelterWindow"]
+texture = ExtResource("boards_new")
+scale = Vector2(0.25, 0.25)
