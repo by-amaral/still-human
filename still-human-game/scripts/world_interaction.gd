@@ -4,7 +4,10 @@ extends Node
 @export var hud_path: NodePath
 
 var target: WorldInteractable
-var panel_open: bool = false
+var panel_open: bool = false:
+	set(value):
+		panel_open = value
+		get_node("/root/InventorySession").block_clock("modal", value)
 
 @onready var player: CharacterBody2D = get_node(player_path)
 @onready var hud: CanvasLayer = get_node(hud_path)

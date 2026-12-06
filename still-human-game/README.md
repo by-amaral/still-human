@@ -1,4 +1,4 @@
-# STILL HUMAN — coleta e inventário
+# STILL HUMAN — exploração, inventário e rotina do abrigo
 
 Abra `project.godot` no Godot 4.7.2 e pressione F5. Cena principal: `scenes/neighborhood.tscn`. O mapa continua contínuo, com um jogador e uma câmera. O site não faz parte deste projeto.
 
@@ -19,7 +19,7 @@ Abra `project.godot` no Godot 4.7.2 e pressione F5. Cena principal: `scenes/neig
 4. Entre na casa vizinha. A anotação está no chão, em `(1800, 700)`, com espaço livre para aproximação.
 5. Abra a mochila com I, selecione a anotação e pressione Ler. Volte ao abrigo e repare a janela.
 
-A caixa de mantimentos da casa vizinha continua funcional: coleta duas porções. O fogão converte um mantimento em uma refeição se houver espaço. A mesa consome refeição e recupera disposição; a cama recupera disposição. Esses recursos já tinham uso implementado e foram mantidos. Não há fome, peso ou descarte. A troca automática de lotes do armário foi retirada; baús e transferências estão fora desta etapa.
+A caixa de mantimentos da casa vizinha continua funcional: coleta duas porções. O fogão converte um mantimento em uma refeição se houver espaço. A mesa consome refeição e recupera disposição; a cama oferece descanso até as 06h quando os requisitos noturnos são atendidos, sem recuperar disposição ou itens. Esses recursos já tinham uso implementado e foram mantidos. Não há fome, peso ou descarte. A troca automática de lotes do armário foi retirada; baús e transferências estão fora desta etapa.
 
 ## Dados e ajustes
 
@@ -52,3 +52,58 @@ godot --path . --script res://tests/inventory_smoke.gd
 O teste cobre pilhas, coleta parcial, inventário cheio, documentos sem consumo de espaços, duplicação, reparo insuficiente, consumo entre pilhas, reparo único, troca de cena, bloqueio dos controles, leitura e novo jogo. Passou em headless e em janela. A mochila foi inspecionada em uma captura real da renderização. Os pontos de coleta e a janela também foram conferidos por seleção no cenário usando as colisões reais.
 
 Não foi uma sessão manual completa de gameplay. Os testes das etapas anteriores (`domestic_smoke.gd` e `exploration_smoke.gd`) referem-se a modelos antigos de inventário/controle e não são a validação desta etapa. Arte e animação continuam provisórias; não há campanha completa, inimigos ou ciclo temporal.
+
+
+## Dia, noite e abrigo
+
+Uma nova sessão começa no dia 1, às 14h. Um segundo real avança um minuto do jogo: o entardecer chega em três minutos reais e a noite, em cinco. O relógio usa minutos absolutos no mesmo autoload `InventorySession` que guarda o inventário, evitando contadores de dia concorrentes.
+
+- Amanhecer: 06h–07h; dia: 07h–17h; entardecer: 17h–19h; noite: 19h–06h.
+- Mochila, documento, descrição modal, confirmação de descanso, pausa e troca de cena suspendem o relógio. Fechar a leitura mantém a pausa enquanto a mochila está aberta.
+- Esc fora de outros painéis abre a pausa; Esc ou Continuar retoma. Durante descanso, a transição continua funcionando sem liberar os controles.
+- Avisos das 17h e 19h são únicos por dia. Saltos por descanso ou debug não reproduzem avisos intermediários.
+- O relógio e o estado do abrigo aparecem acima do cenário, sem receber o escurecimento da iluminação.
+- A casa vizinha recebe luz interior, mas não conta como abrigo. O gerador é tratado como funcional; não há combustível.
+
+### Preparar e descansar
+
+Explore, recolha tábuas, retorne e repare a janela designada ao lado do fogão. Feche a porta principal com E estando fora do vão. A janela decorativa perto da cama não é requisito.
+
+Depois das 19h, aproxime-se da cama pela esquerda e pressione E. A confirmação mostra os requisitos pendentes quando faltam condições. É preciso estar dentro do abrigo, com a porta completamente fechada e a janela obrigatória reparada. Confirmar revalida tudo; cancelar não avança o horário.
+
+O descanso usa uma transição breve e leva à próxima ocorrência das 06h. Às 22h do dia 1, desperta no dia 2; às 02h do dia 2, desperta ainda no dia 2. Neville reaparece em `(780, 430)`, ao lado da cama. Inventário, documentos, coleta, barricada, porta e disposição são preservados. Dormir não cura, não reabastece e não inicia um novo jogo. Também é possível simplesmente esperar o amanhecer.
+
+“Abrigo preparado” significa apenas que os requisitos domésticos foram atendidos. Não há inimigos, ataques, dano noturno ou invulnerabilidade implementados. As portas continuam utilizáveis à noite.
+
+### Debug e ajustes
+
+Com a janela do jogo em foco, somente em builds de debug:
+
+| Tecla | Efeito |
+| --- | --- |
+| F6 | Alternar velocidade do relógio entre 1× e 30× |
+| F7 | Saltar para 16:59 |
+| F8 | Saltar para 18:59 |
+| F9 | Saltar para 23:59 |
+| F10 | Saltar para 05:59 |
+
+Se o horário solicitado já passou, o salto aponta para o dia seguinte. As teclas não atuam com um modal aberto e não aparecem na interface normal.
+
+Ajuste `initial_hour`, `game_minutes_per_second`, `dawn_hour`, `day_hour`, `dusk_hour` e `night_hour` em `scripts/inventory_session.gd`. Mantenha a ordem dos horários. Os parâmetros são exportados para inspeção remota durante testes. As cores `day_color`, `dusk_color` e `night_color`, os limites físicos do abrigo e o ponto de despertar são exportados no nó `DayCycle` de `neighborhood.tscn`.
+
+`day_cycle.gd` aplica a cor a um único CanvasModulate existente e acrescenta luz ambiente local para as duas casas. Cores são interpoladas pelo horário, com a mesma cor antes/depois da meia-noite. As luzes locais e a lanterna permanecem independentes. O HUD atualiza o horário apenas quando muda o minuto; a cor é interpolada continuamente.
+
+O autoload oferece sinais `phase_changed`, `night_started`, `dawn_started`, `shelter_changed`, `rest_started` e `rest_finished`. Eventos de tempo carregam a origem `normal`, `rest`, `debug` ou `new_game` conforme aplicável. `advance_minutes()` é a entrada central; o salto de descanso não simula milhares de ticks. `block_clock()` mantém bloqueios por motivo. A UI existente compartilha o motivo `modal` durante toda a cadeia inventário → leitura → inventário.
+
+As portas usam `persistent_id` (`shelter_main` e `neighbor_main`). Uma porta em movimento durante a retirada da cena é conservada aberta, sem restaurar uma colisão sobre o jogador.
+
+### Validação do ciclo
+
+```sh
+godot --headless --path . --script res://tests/day_cycle_smoke.gd
+godot --path . --script res://tests/day_cycle_smoke.gd
+```
+
+Passaram os testes de cálculo temporal, meia-noite, descanso às 22h/02h, avisos únicos, pausa da mochila/leitura e do jogo, condições de abrigo, cancelamento, confirmação repetida, ponto de despertar livre, persistência e amanhecer natural. A regressão de inventário também passou. Foram inspecionadas capturas reais da renderização noturna do abrigo e da rua; a janela foi controlada por automação, não por uma sessão manual completa. Confira o ciclo jogando, especialmente a legibilidade noturna no seu monitor.
+
+A persistência continua restrita à sessão. Para novo jogo, `new_game()` também restaura dia 1 às 14h e os estados iniciais das portas; recarregue o cenário em seguida.

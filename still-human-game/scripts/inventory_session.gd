@@ -14,6 +14,17 @@ func new_game() -> void:
 	remaining.clear()
 	repaired.clear()
 	energy = 65
+	elapsed_minutes = initial_hour * 60.0
+	doors.clear()
+	notices.clear()
+	clock_blocks.clear()
+	debug_speed = 1.0
+	resting = false
+	inside_shelter = false
+	shelter_door_closed = false
+	last_shelter = ""
+	phase_changed.emit(phase(), "new_game")
+	clock_changed.emit()
 	changed.emit()
 
 func count(item: String) -> int:
@@ -79,3 +90,109 @@ func cook() -> bool:
 		changed.emit()
 		return false
 	return true
+
+# O relógio usa minutos absolutos: meia-noite não exige incrementar outro contador.
+signal clock_changed
+signal phase_changed(phase: String, reason: String)
+signal night_started(day: int, reason: String)
+signal dawn_started(day: int, reason: String)
+signal time_notice(message: String)
+signal shelter_changed(status: String)
+signal rest_started
+signal rest_finished
+@export var initial_hour: float = 14.0
+@export var game_minutes_per_second: float = 1.0
+@export var dawn_hour: float = 6.0
+@export var day_hour: float = 7.0
+@export var dusk_hour: float = 17.0
+@export var night_hour: float = 19.0
+var elapsed_minutes: float = 840.0
+var debug_speed: float = 1.0
+var clock_blocks: Dictionary = {}
+var notices: Dictionary = {}
+var doors: Dictionary = {}
+var inside_shelter: bool = false
+var shelter_door_closed: bool = false
+var last_shelter: String = ""
+var resting: bool = false
+var active_world: Node
+
+func _ready() -> void:
+	elapsed_minutes = initial_hour * 60.0
+
+func day_number() -> int:
+	return int(floor(elapsed_minutes / 1440.0)) + 1
+
+func hour() -> float:
+	return fposmod(elapsed_minutes, 1440.0) / 60.0
+
+func phase() -> String:
+	var h := hour()
+	if h < dawn_hour or h >= night_hour: return "Noite"
+	if h < day_hour: return "Amanhecer"
+	if h < dusk_hour: return "Dia"
+	return "Entardecer"
+
+func time_text() -> String:
+	var minutes := int(fposmod(elapsed_minutes, 1440.0))
+	return "Dia %d — %02d:%02d · %s" % [day_number(), minutes / 60, minutes % 60, phase()]
+
+func block_clock(key: String, blocked: bool) -> void:
+	if blocked: clock_blocks[key] = true
+	else: clock_blocks.erase(key)
+
+func _process(delta: float) -> void:
+	if is_instance_valid(active_world) and clock_blocks.is_empty() and not get_tree().paused:
+		advance_minutes(delta * game_minutes_per_second * debug_speed)
+
+func advance_minutes(amount: float, reason: String = "normal") -> void:
+	if amount <= 0.0: return
+	var previous := elapsed_minutes
+	var previous_phase := phase()
+	elapsed_minutes += amount
+	if reason == "normal":
+		for day_index in range(int(previous / 1440.0), int(elapsed_minutes / 1440.0) + 1):
+			for boundary in [dawn_hour, dusk_hour, night_hour]:
+				var timestamp: float = day_index * 1440.0 + boundary * 60.0
+				var key := "%d:%s" % [day_index, boundary]
+				if previous < timestamp and elapsed_minutes >= timestamp and not notices.has(key):
+					notices[key] = true
+					if boundary == dusk_hour: time_notice.emit("Está escurecendo. Prepare o abrigo.")
+					elif boundary == night_hour:
+						time_notice.emit("A noite começou." if inside_shelter else "Anoiteceu. Volte para casa.")
+						night_started.emit(day_index + 1, reason)
+					else: dawn_started.emit(day_index + 1, reason)
+	if previous_phase != phase(): phase_changed.emit(phase(), reason)
+	if int(previous) != int(elapsed_minutes): clock_changed.emit()
+
+func skip_to_morning() -> void:
+	var target: float = floor(elapsed_minutes / 1440.0) * 1440.0 + dawn_hour * 60.0
+	if target <= elapsed_minutes: target += 1440.0
+	advance_minutes(target - elapsed_minutes, "rest")
+	dawn_started.emit(day_number(), "rest")
+
+func debug_jump(target_hour: float) -> void:
+	var target: float = floor(elapsed_minutes / 1440.0) * 1440.0 + target_hour * 60.0
+	if target <= elapsed_minutes: target += 1440.0
+	advance_minutes(target - elapsed_minutes, "debug")
+
+func shelter_status() -> String:
+	if not inside_shelter: return "Fora do abrigo"
+	if not shelter_door_closed or not repaired.get("shelter_north_window", false): return "Abrigo despreparado"
+	return "Abrigo preparado"
+
+func refresh_shelter(inside: bool, closed: bool) -> void:
+	inside_shelter = inside
+	shelter_door_closed = closed
+	var status := shelter_status()
+	if status != last_shelter:
+		last_shelter = status
+		shelter_changed.emit(status)
+
+func rest_requirements() -> Array[String]:
+	var pending: Array[String] = []
+	if not inside_shelter: pending.append("Entre no abrigo de Neville.")
+	if not shelter_door_closed: pending.append("Feche a porta principal.")
+	if not repaired.get("shelter_north_window", false): pending.append("Repare a janela ao lado do fogão.")
+	if not (hour() >= night_hour or hour() < dawn_hour): pending.append("Você pode descansar quando anoitecer.")
+	return pending

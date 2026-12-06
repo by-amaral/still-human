@@ -6,8 +6,8 @@ func interact() -> String:
 	match kind:
 		"cook": message = "Refeição preparada e guardada na mochila." if state.cook() else "Preciso de um mantimento e espaço para a refeição."
 		"bed":
-			state.energy = 100
-			message = "Descanso concluído. Disposição recuperada."
+			get_tree().get_first_node_in_group("day_cycle").request_rest()
+			return ""
 		"eat":
 			if state.consume("meal",1):
 				state.energy = mini(100,state.energy+25)

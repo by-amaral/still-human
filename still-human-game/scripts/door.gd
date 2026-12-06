@@ -1,5 +1,6 @@
 extends WorldInteractable
 
+@export var persistent_id: String = ""
 @export var opening_time: float = 0.48
 var is_open: bool = false
 var is_moving: bool = false
@@ -9,6 +10,13 @@ var motion: Tween
 @onready var blocker: CollisionShape2D = $Body/CollisionShape2D
 @onready var hinge: Node2D = $Hinge
 @onready var creak: AudioStreamPlayer2D = $Creak
+
+func _ready() -> void:
+	super._ready()
+	if not persistent_id.is_empty():
+		is_open = get_node("/root/InventorySession").doors.get(persistent_id, false)
+		hinge.rotation = -PI / 2.0 if is_open else 0.0
+		blocker.disabled = is_open
 
 func prompt_text() -> String:
 	if is_moving:
@@ -42,6 +50,9 @@ func animate_door(opening: bool) -> void:
 		motion.kill()
 	closing = not opening
 	is_moving = true
+	if not persistent_id.is_empty():
+		# Durante uma transição de cena, uma folha em movimento é conservada aberta.
+		get_node("/root/InventorySession").doors[persistent_id] = true
 	creak.pitch_scale = 0.9 if opening else 0.8
 	creak.play()
 	motion = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -51,6 +62,8 @@ func animate_door(opening: bool) -> void:
 			animate_door(true)
 			return
 		is_open = opening
+		if not persistent_id.is_empty():
+			get_node("/root/InventorySession").doors[persistent_id] = opening
 		closing = false
 		is_moving = false
 		blocker.set_deferred("disabled", opening)

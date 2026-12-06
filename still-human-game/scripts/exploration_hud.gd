@@ -48,7 +48,7 @@ func show_target(value: WorldInteractable) -> void:
 		match value.kind:
 			"cook": domestic_hint.text = "FOGÃO\n1 mantimento → 1 refeição\nDisponível: %d" % state.count("food")
 			"eat": domestic_hint.text = "MESA\nRefeições: %d · Disposição: %d/100" % [state.count("meal"),state.energy]
-			"bed": domestic_hint.text = "DESCANSO\nDisposição: %d/100 → 100/100" % state.energy
+			"bed": domestic_hint.text = "DESCANSO\n" + state.shelter_status() + " · E para conferir requisitos"
 			"storage": domestic_hint.text = "ARMÁRIO\nPrateleiras e mantimentos organizados"
 	prompt.visible = is_instance_valid(value)
 	marker.visible = is_instance_valid(value)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=113 format=3]
+[gd_scene load_steps=114 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/surfaces/earth.png" id="1"]
 
@@ -97,6 +97,8 @@
 [ext_resource type="Script" path="res://scripts/inventory_ui.gd" id="inventory_ui_new"]
 [ext_resource type="Texture2D" path="res://assets/structure/note.svg" id="note_new"]
 [ext_resource type="Texture2D" path="res://assets/atlas/boards.tres" id="boards_new"]
+
+[ext_resource type="Script" path="res://scripts/day_cycle.gd" id="cycle_new"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(768, 24)
@@ -977,11 +979,13 @@ color = Color(0.76, 0.77, 0.73, 1)
 
 
 [node name="ShelterDoor" parent="Actors" instance=ExtResource("8")]
+persistent_id = "shelter_main"
 position = Vector2(672, 852)
 display_name = "porta do abrigo"
 
 
 [node name="NeighborDoor" parent="Actors" instance=ExtResource("8")]
+persistent_id = "neighbor_main"
 position = Vector2(1760, 852)
 display_name = "porta da casa vizinha"
 
@@ -3683,3 +3687,6 @@ scale = Vector2(0.6, 0.6)
 [node name="ExtraBoards" type="Sprite2D" parent="Actors/ShelterWindow"]
 texture = ExtResource("boards_new")
 scale = Vector2(0.25, 0.25)
+
+[node name="DayCycle" type="Node" parent="."]
+script = ExtResource("cycle_new")
