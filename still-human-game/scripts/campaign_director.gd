@@ -54,7 +54,7 @@ func mark(id: String) -> void:
 
 func evidence(id: String) -> void:
  data.evidence[id] = true
- session.add(id,1)
+ if session.add(id,1)>0: get_node("/root/Soundscape").play_effect("collect",player.position)
 
 func night_key() -> int:
  return session.day_number() - (1 if session.hour() < session.dawn_hour else 0)
@@ -187,6 +187,7 @@ func read_document(id: String) -> void:
  if id == "letter" and session.count("letter"):
   mark("letter_read")
   evaluate()
+  get_node("/root/GameFlow").request_checkpoint()
 
 func suspend() -> void:
  busy = true
@@ -216,6 +217,7 @@ func release() -> void:
  world.get_node("CombatWorld").health_label.show()
  ui.objective.show()
  evaluate()
+ get_node("/root/GameFlow").request_checkpoint()
 
 func say(id: String) -> void:
  ui.speak(Content.LINES[id])
@@ -241,6 +243,9 @@ func bench() -> void:
 
 func run_event(id: String, once: bool = true) -> void:
  if busy or (once and done(id)) or player.get_node("Combat").busy(): return
+ if id=="departure":
+  get_node("/root/GameFlow").request_checkpoint()
+  get_node("/root/GameFlow").save_now()
  suspend()
  if id == "contact":
   var retreat := create_tween()
@@ -323,9 +328,7 @@ func finish_screen() -> void:
  world.get_node("DayCycle").status_label.hide()
  ui.panel.anchor_top = 0.30
  ui.panel.anchor_bottom = 0.70
- ui.choose("STILL HUMAN / FIM","Neville reconheceu o medo do outro lado da porta.\n\nFim da campanha.",{"restart":"Nova partida"})
- await ui.selected
- world.get_node("CombatWorld").restart_game()
+ get_node("/root/GameFlow").show_ending()
 
 func _unhandled_input(event: InputEvent) -> void:
  if not OS.is_debug_build() or busy or manager.panel_open: return
@@ -336,6 +339,8 @@ func _unhandled_input(event: InputEvent) -> void:
    get_viewport().set_input_as_handled()
 
 func debug_chapter(chapter: int) -> void:
+ get_node("/root/GameFlow").debug_session = true
+ get_node("/root/GameFlow").pending_save = false
  session.new_game()
  if chapter > 1:
   session.repaired.shelter_north_window = true

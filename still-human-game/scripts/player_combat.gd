@@ -20,8 +20,9 @@ func manager() -> Node:
 func busy() -> bool: return stage != "idle"
 func start_attack() -> bool:
 	var world = manager()
-	if busy() or not world or world.frozen() or not player.controls_enabled: return false
+	if busy() or not world or world.frozen() or not player.controls_enabled or not get_node("/root/GameFlow").attack_input_allowed(): return false
 	locked_direction = Vector2.RIGHT.rotated(player.orientation.global_rotation)
+	get_node("/root/Soundscape").play_effect("swing",player.global_position)
 	stage = "windup"
 	timer = preparation
 	hit_targets.clear()
@@ -34,7 +35,7 @@ func _physics_process(delta: float) -> void:
 	if not world or world.frozen(): return
 	immune_time = maxf(0,immune_time-delta)
 	hurt_time = maxf(0,hurt_time-delta)
-	player.visual.modulate = Color(1,0.65,0.55) if hurt_time > 0 else Color.WHITE
+	player.visual.modulate = Color(1,0.65,0.55) if hurt_time > 0 and not get_node("/root/Soundscape").settings.reduce_flashes else Color.WHITE
 	if stage != "idle":
 		timer -= delta
 		if stage == "active":
@@ -44,6 +45,7 @@ func _physics_process(delta: float) -> void:
 				if offset.length() <= reach and locked_direction.dot(offset.normalized()) >= cos(half_arc) and world.clear_line(player.global_position,enemy.global_position):
 					hit_targets.append(enemy.get_instance_id())
 					enemy.take_damage(damage,locked_direction)
+					get_node("/root/Soundscape").play_effect("impact",enemy.global_position)
 		if timer <= 0:
 			match stage:
 				"windup": stage = "active"; timer = active_time
@@ -53,6 +55,7 @@ func _physics_process(delta: float) -> void:
 func take_damage(amount: int, direction: Vector2) -> bool:
 	var world = manager()
 	if not world or world.frozen() or immune_time > 0 or session.player_health <= 0: return false
+	get_node("/root/Soundscape").play_effect("hurt",player.global_position)
 	session.player_health = maxi(0,session.player_health-amount)
 	immune_time = invulnerability
 	hurt_time = 0.2

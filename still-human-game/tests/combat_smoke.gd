@@ -97,9 +97,9 @@ func run() -> void:
 	weapon = player.get_node("Combat")
 	weapon.take_damage(1000,Vector2.ZERO)
 	check(session.player_health==0 and not player.controls_enabled,"derrota bloqueia jogador")
-	check(world.get_node("CombatWorld").defeat.visible,"reinício disponível")
+	check(root.get_node("GameFlow").mode=="defeat","reinício disponível")
 	world.get_node("CombatWorld").restart_game()
 	await create_timer(0.4).timeout
 	check(session.player_health==100 and session.enemies.is_empty() and session.hour()>=14 and session.hour()<14.1,"reinício recarrega uma sessão limpa")
 	print("RESULT: ",failures)
-	quit(failures)
+	root.get_node("GameFlow").quit_game(failures)

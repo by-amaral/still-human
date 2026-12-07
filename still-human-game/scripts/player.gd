@@ -19,6 +19,10 @@ var previous_step: int = 0
 @onready var right_foot: Sprite2D = $Orientation/Feet/Right
 @onready var footsteps: AudioStreamPlayer2D = $Footsteps
 
+func _ready() -> void:
+	footsteps.bus = "Effects"
+	footsteps.add_to_group("world_audio")
+
 func _physics_process(delta: float) -> void:
 	if not controls_enabled or get_node("/root/InventorySession").player_health <= 0:
 		velocity = Vector2.ZERO
@@ -49,7 +53,7 @@ func _process(delta: float) -> void:
 		if aim_direction.length_squared() > aim_deadzone * aim_deadzone:
 			orientation.global_rotation = aim_direction.angle()
 	var local_motion := velocity.rotated(-orientation.global_rotation)
-	var moving := controls_enabled and velocity.length() > 5.0
+	var moving: bool = controls_enabled and get_real_velocity().length() > 5.0 and get_node("/root/InventorySession").clock_blocks.is_empty()
 	var blend := 1.0 - exp(-18.0 * delta)
 	if moving:
 		walk_phase += delta * (9.0 if gait == "backward" else 12.0)
@@ -64,6 +68,7 @@ func _process(delta: float) -> void:
 			footsteps.pitch_scale = 0.9 + randf() * 0.18
 			footsteps.play()
 	else:
+		footsteps.stop()
 		left_foot.position = left_foot.position.lerp(Vector2(5, -10), blend)
 		right_foot.position = right_foot.position.lerp(Vector2(5, 10), blend)
 		visual.position = visual.position.lerp(Vector2.ZERO, blend)

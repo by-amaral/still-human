@@ -54,6 +54,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		target = find_target()
 		if is_instance_valid(target):
+			get_node("/root/Soundscape").play_ui()
 			var story = get_tree().get_first_node_in_group("campaign")
 			if story and story.try_interact(target):
 				get_viewport().set_input_as_handled()

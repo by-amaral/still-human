@@ -164,3 +164,9 @@ A execução em janela usa entradas e posicionamentos controlados pelo teste, n�
 Os seis capítulos estão conectados ao cenário principal: abrigo → exploração → pesquisa → encontro diurno com Ruth → três noites de convivência → exame, carta e desfecho. Os objetivos aparecem no HUD; E inicia interações, botões/Enter conduzem diálogos e I permite reler descobertas. A bancada tem seleção e confirmação próprias. O final oferece nova partida e interrompe combate/relógio.
 
 Veja [CAMPAIGN.md](CAMPAIGN.md) para o percurso completo, IDs, condições, escolhas, adaptações e comandos de teste. O progresso persiste apenas na sessão. As observações de etapas antigas acima sobre ausência de campanha descrevem o estado histórico daquela entrega.
+
+### Interface, áudio e checkpoints
+
+F5 agora abre o menu inicial. Continuar retoma um checkpoint persistente; Nova partida pede confirmação quando houver progresso. Esc respeita documento → mochila → pausa e permite pausar uma conversa sem perder sua posição. Configurações incluem volumes, tela cheia e redução de flashes de dano. Efeitos e ambientes originais estão integrados.
+
+O jogo salva automaticamente em pontos estáveis após início, descanso e marcos narrativos. Derrota oferece retomada completa; o final conserva o último checkpoint anterior. Preferências ficam separadas do progresso. Veja [CHECKPOINTS.md](CHECKPOINTS.md) para política, localização dos arquivos, testes isolados e limitações. As notas anteriores sobre persistência somente na sessão descrevem a entrega anterior.

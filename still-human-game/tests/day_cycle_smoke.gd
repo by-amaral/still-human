@@ -85,7 +85,7 @@ func run() -> void:
 	var pause_time: float = state.elapsed_minutes
 	await create_timer(0.1).timeout
 	check(paused and state.elapsed_minutes == pause_time, "pausa do jogo congela relógio")
-	cycle._input(escape)
+	root.get_node("GameFlow").resume()
 	check(not paused and player.controls_enabled, "Esc retoma o jogo")
 	cycle.request_rest()
 	var before_cancel: float = state.elapsed_minutes
@@ -129,4 +129,4 @@ func run() -> void:
 	state.new_game()
 	check(state.day_number()==1 and is_equal_approx(state.hour(),14) and state.doors.is_empty(),"novo jogo restaura tempo e porta")
 	print("RESULT: ",failed)
-	quit(failed)
+	root.get_node("GameFlow").quit_game(failed)

@@ -16,6 +16,7 @@ func interact() -> String:
 	if inventory.repaired.get(window_id, false):
 		message = "Esta janela já foi reparada."
 	elif inventory.repair(window_id, repair_cost):
+		get_node("/root/Soundscape").play_effect("repair",global_position)
 		message = "Janela reparada. Tábuas −%d" % repair_cost
 	else:
 		message = "Preciso de %d tábuas; tenho %d." % [repair_cost, inventory.count("wood")]

@@ -6,7 +6,6 @@ var navigation_ready: bool = false
 var poll: float = 0.0
 var door_signature: String = ""
 var health_label: Label
-var defeat: PanelContainer
 var night_key: String = ""
 @onready var session = get_node("/root/InventorySession")
 @onready var player = get_parent().get_node("Actors/Player")
@@ -72,7 +71,7 @@ func find_path(from: Vector2,to: Vector2) -> PackedVector2Array:
 	if start.x < 0 or end.x < 0: return []
 	return grid.get_point_path(start,end)
 func _physics_process(delta: float) -> void:
-	health_label.text = "VIDA  %d / %d    ·    Clique esquerdo: porrete" % [session.player_health,session.player_max_health]
+	health_label.text = "VIDA  %d / %d%s" % [session.player_health,session.player_max_health," · VIDA BAIXA" if session.player_health<=30 else ""]
 	if not navigation_ready or frozen(): return
 	poll -= delta
 	if poll > 0: return
@@ -144,41 +143,12 @@ func build_ui() -> void:
 	health_label.add_theme_color_override("font_shadow_color",Color.BLACK)
 	health_label.add_theme_constant_override("shadow_offset_x",2)
 	health_label.add_theme_constant_override("shadow_offset_y",2)
-	defeat = PanelContainer.new()
-	layer.add_child(defeat)
-	defeat.anchor_left = 0.25
-	defeat.anchor_right = 0.75
-	defeat.anchor_top = 0.3
-	defeat.anchor_bottom = 0.65
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.09,0.10,0.09,0.98)
-	style.border_color = Color(0.46,0.38,0.27)
-	style.set_border_width_all(1)
-	style.content_margin_left = 24
-	style.content_margin_right = 24
-	style.content_margin_top = 24
-	style.content_margin_bottom = 24
-	defeat.add_theme_stylebox_override("panel",style)
-	var box := VBoxContainer.new()
-	defeat.add_child(box)
-	var title := Label.new()
-	title.text = "A NOITE TERMINOU AQUI\n\nNeville não resistiu."
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(title)
-	var restart := Button.new()
-	restart.text = "Reiniciar partida"
-	restart.pressed.connect(restart_game)
-	box.add_child(restart)
-	defeat.hide()
 func show_defeat() -> void:
 	session.block_clock("defeat",true)
 	get_parent().get_node("Interaction").panel_open = true
-	defeat.show()
+	get_node("/root/GameFlow").show_defeat()
 func restart_game() -> void:
-	get_tree().paused = false
-	session.new_game()
-	get_tree().reload_current_scene()
+	get_node("/root/GameFlow").start_new_game()
 
 func on_phase_changed(phase: String, reason: String) -> void:
 	if phase == "Noite": return

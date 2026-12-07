@@ -1,5 +1,7 @@
 # Campanha de STILL HUMAN
 
+Atualização: a etapa de interface adicionou menu inicial e persistência em disco. Consulte [CHECKPOINTS.md](CHECKPOINTS.md); as referências abaixo a persistência somente na sessão descrevem o estado anterior dessa etapa.
+
 Abra `project.godot` no Godot e pressione F5. A cena principal é `scenes/neighborhood.tscn`. Uma sessão nova começa no primeiro capítulo. E interage; os botões/Enter avançam falas e escolhem respostas; I abre documentos. E não avança o diálogo recém-aberto. O relógio anda normalmente enquanto se explora; a cama avança até as 06h, após os requisitos do abrigo e das conversas.
 
 | Capítulo / ID | Próxima ação e conclusão |

@@ -18,3 +18,15 @@ def air(t):
     wind=wind*.985+random.uniform(-1,1)*.015
     return wind*.6*(.6+.4*math.sin(math.pi*t/8)**2)*min(1,t*4,(8-t)*4)
 save('wind.wav',8,air)
+
+# Efeitos adicionais originais, provisórios. Ruído filtrado e envelopes curtos.
+def burst(t, frequency, decay, noise=.15):
+    return (random.uniform(-1,1)*noise+math.sin(2*math.pi*frequency*t)*.12)*math.exp(-t*decay)*min(1,t*700)
+save('collect.wav',.22,lambda t:burst(t,330,22,.07))
+save('repair.wav',.42,lambda t:burst(t% .14,125,32,.22)*(.8 if t>.28 else 1))
+save('swing.wav',.24,lambda t:random.uniform(-1,1)*.12*math.sin(math.pi*t/.24)**2)
+save('impact.wav',.18,lambda t:burst(t,75,28,.28))
+save('hurt.wav',.30,lambda t:burst(t,58,16,.12))
+save('ui.wav',.08,lambda t:burst(t,440,60,.02))
+save('shelter.wav',8,lambda t:(math.sin(2*math.pi*55*t)*.016+math.sin(2*math.pi*82.5*t)*.008)*min(1,t*4,(8-t)*4))
+save('night.wav',8,lambda t:(math.sin(2*math.pi*42*t)*.025+math.sin(2*math.pi*63*t)*.012)*(0.6+0.4*math.sin(math.pi*t/8)**2)*min(1,t*4,(8-t)*4))

@@ -44,3 +44,23 @@ Para os materiais, prefira tiles periódicos de 256 ou 512 px, sem iluminação 
 ## Ameaça e porrete do protótipo
 
 A ameaça reutiliza a região `torso` do atlas original `neville_parts.png`, com silhueta adicional de casaco rasgado e braços alongados feita com Polygon2D. O porrete e o arco de ataque são desenhados por código. São representações provisórias, sem material externo adicional e sem identificação com personagens narrativos.
+
+## Interface, áudio e checkpoints
+
+Todos os efeitos abaixo são sínteses originais do projeto, produzidas nesta implementação com Python padrão (`tools/make_audio.py`), sem gravações, samples, vozes ou músicas de terceiros. Autoria de implementação assistida por Codex para STILL HUMAN / Guilherme Amaral; disponibilização sob a licença MIT do repositório (`LICENSE`). São recursos provisórios, sujeitos a revisão auditiva.
+
+| Arquivo em `assets/audio/` | Uso |
+| --- | --- |
+| `footstep.wav` | Passos, acionados pelo deslocamento real |
+| `door.wav` | Abertura e fechamento da porta |
+| `collect.wav` | Coleta de recursos e descobertas |
+| `repair.wav` | Reparo confirmado da barricada |
+| `swing.wav` | Preparação/golpe do porrete |
+| `impact.wav` | Acerto confirmado em ameaça |
+| `hurt.wav` | Dano confirmado ao jogador |
+| `ui.wav` | Seleção discreta de interface/interação |
+| `wind.wav` | Ambiente externo, agora integrado |
+| `shelter.wav` | Ambiente interno |
+| `night.wav` | Presença noturna abstrata, sem fala |
+
+Os três ambientes têm 8 segundos, PCM mono a 22.050 Hz, loop configurado na importação e envelopes nas extremidades. São mantidos por uma única instância de `Soundscape`, com transições de volume e redução durante painéis/pausa. Há seis vozes espaciais para efeitos, além da voz de interface e das fontes existentes de passos/porta. Os buses são Master, Effects, Ambience e Interface (este último encaminhado a Effects). Não foi adicionada trilha musical nem simulação de oclusão.

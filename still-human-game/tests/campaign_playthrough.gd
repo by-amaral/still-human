@@ -162,12 +162,13 @@ func run() -> void:
  check(story.done("medicine"),"medicação reinterpreta pesquisa")
  await interact("BedsideCabinet",Vector2(735,340))
  check(story.done("ending") and session.clock_blocks.has("campaign_complete"),"final alcançado, mundo suspenso")
- check(not world.get_node("CombatWorld").defeat.visible,"captura não usa derrota")
+ check(root.get_node("GameFlow").mode!="defeat","captura não usa derrota")
  if DisplayServer.get_name() != "headless":
   await RenderingServer.frame_post_draw
   root.get_texture().get_image().save_png("/tmp/still-human-campaign-ending.png")
- story.ui.actions.get_child(0).pressed.emit()
+ root.get_node("GameFlow").request_new_game()
+ if root.get_node("GameFlow").mode=="confirm_new": root.get_node("GameFlow").start_new_game()
  await create_timer(0.4).timeout
  check(session.campaign.chapter==1 and session.campaign.events.is_empty() and session.campaign.choices.is_empty() and session.documents.is_empty() and session.clock_blocks.is_empty(),"nova partida limpa campanha e bloqueios")
  print("RESULT: ",failures)
- quit(failures)
+ root.get_node("GameFlow").quit_game(failures)

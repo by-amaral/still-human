@@ -100,6 +100,8 @@ func choose(title: String, text: String, options: Dictionary) -> void:
 func _input(event: InputEvent) -> void:
  if not panel.visible: return
  # Enter é processado pelo botão; E nunca avança o diálogo que acabou de abrir.
+ if event.is_action_pressed("ui_cancel"):
+  get_node("/root/GameFlow").open_pause()
  if event is InputEventKey and event.physical_keycode in [KEY_E,KEY_ESCAPE,KEY_I]:
   get_viewport().set_input_as_handled()
 
@@ -108,7 +110,7 @@ func transition(midpoint: Callable = Callable(), reveal_alpha: float = 0.0) -> v
  tween.tween_property(fade,"color:a",1.0,0.35)
  await tween.finished
  if midpoint.is_valid(): midpoint.call()
- await get_tree().create_timer(0.3).timeout
+ await get_tree().create_timer(0.3,false).timeout
  tween = create_tween()
  tween.tween_property(fade,"color:a",reveal_alpha,0.45)
  await tween.finished

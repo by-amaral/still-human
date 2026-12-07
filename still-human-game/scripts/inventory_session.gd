@@ -10,9 +10,11 @@ var repaired: Dictionary = {}
 var player_health: int = 100
 var enemies: Dictionary = {}
 var energy: int = 65
+var tutorial: Dictionary = {}
 var campaign: Dictionary = preload("res://scripts/campaign_data.gd").initial()
 
 func new_game() -> void:
+	tutorial.clear()
 	campaign = preload("res://scripts/campaign_data.gd").initial()
 	stacks.clear()
 	documents.clear()

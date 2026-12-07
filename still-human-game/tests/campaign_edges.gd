@@ -65,4 +65,4 @@ func run() -> void:
  check(story.done("exam") and story.done("wake") and session.count("exam_record")==1,"despertar recuperado sem repetir exame")
  check(session.campaign.ruth=="gone","fuga preservada após interrupção")
  print("RESULT: ",failures)
- quit(failures)
+ root.get_node("GameFlow").quit_game(failures)

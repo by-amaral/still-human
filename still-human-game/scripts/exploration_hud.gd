@@ -7,6 +7,7 @@ var page_tween: Tween
 var current_target: Node2D
 var toast: Label
 var toast_tween: Tween
+var notifications: Array[String] = []
 
 @onready var prompt: Label = $Prompt
 @onready var marker: Label = $TargetMarker
@@ -79,11 +80,20 @@ func hide_description() -> void:
 	close_button.release_focus()
 
 func clear_feedback() -> void:
+	notifications.clear()
 	if toast_tween and toast_tween.is_valid(): toast_tween.kill()
 	if is_instance_valid(toast): toast.queue_free()
+	toast = null
 
 func feedback(message: String) -> void:
-	clear_feedback()
+	if message in notifications or (is_instance_valid(toast) and toast.text == message): return
+	if notifications.size() >= 4: notifications.pop_front()
+	notifications.append(message)
+	if not is_instance_valid(toast): next_notification()
+
+func next_notification() -> void:
+	if notifications.is_empty(): return
+	var message: String = notifications.pop_front()
 	toast = Label.new()
 	add_child(toast)
 	toast.text = message
@@ -101,4 +111,8 @@ func feedback(message: String) -> void:
 	toast_tween = create_tween()
 	toast_tween.tween_interval(3.0)
 	toast_tween.tween_property(toast,"modulate:a",0.0,0.4)
-	toast_tween.tween_callback(toast.queue_free)
+	toast_tween.tween_callback(func():
+		if is_instance_valid(toast): toast.queue_free()
+		toast = null
+		next_notification()
+	)

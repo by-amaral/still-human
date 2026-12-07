@@ -39,7 +39,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 15
-text = "WASD / setas · mover     Mouse · olhar     E · interagir     F · lanterna     I · mochila"
+text = "Esc · pausa e controles"
 mouse_filter = 2
 
 [node name="Prompt" type="Label" parent="."]

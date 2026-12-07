@@ -65,4 +65,4 @@ func run() -> void:
 	await create_timer(0.1).timeout
 	check(world.has_node("Actors/YardBoards") and not world.get_node("Actors/ShelterWindow/ExtraBoards").visible,"novo jogo restaura mundo")
 	print("RESULT: ",failures)
-	quit(failures)
+	root.get_node("GameFlow").quit_game(failures)

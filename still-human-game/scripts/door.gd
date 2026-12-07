@@ -13,6 +13,8 @@ var motion: Tween
 
 func _ready() -> void:
 	super._ready()
+	creak.bus = "Effects"
+	creak.add_to_group("world_audio")
 	if not persistent_id.is_empty():
 		is_open = get_node("/root/InventorySession").doors.get(persistent_id, false)
 		hinge.rotation = -PI / 2.0 if is_open else 0.0

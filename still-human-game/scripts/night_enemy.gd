@@ -38,7 +38,7 @@ func _physics_process(delta: float) -> void:
 		if timer <= 0: queue_free()
 		return
 	hurt_time = maxf(0,hurt_time-delta)
-	art.modulate = Color(1,0.65,0.6) if hurt_time > 0 else Color.WHITE
+	art.modulate = Color(1,0.65,0.6) if hurt_time > 0 and not get_node("/root/Soundscape").settings.reduce_flashes else Color.WHITE
 	velocity = Vector2.ZERO
 	if state == "retreat":
 		retreat_time += delta

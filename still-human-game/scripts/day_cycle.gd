@@ -150,11 +150,11 @@ func update_clock() -> void:
 	clock_label.text = state.time_text()
 
 func update_status(value: String) -> void:
-	status_label.text = value
+	status_label.text = value if state.inside_shelter else ""
 
 func update_protection() -> void:
 	state.refresh_shelter(shelter_bounds.has_point(player.global_position), not door.is_open and not door.is_moving)
-	if status_label and status_label.text.is_empty(): update_status(state.shelter_status())
+	if status_label and status_label.text.is_empty() and state.inside_shelter: update_status(state.shelter_status())
 
 func request_rest() -> void:
 	if state.resting or manager.panel_open or get_tree().paused: return
@@ -226,15 +226,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("ui_cancel") and not manager.panel_open:
-		mode = "pause"
-		manager.panel_open = true
-		player.controls_enabled = false
-		state.block_clock("pause", true)
-		message.text = "PAUSA"
-		confirm.hide()
-		cancel.text = "Continuar · Esc"
-		dialog.show()
-		get_tree().paused = true
+		get_node("/root/GameFlow").open_pause()
 		get_viewport().set_input_as_handled()
 	if OS.is_debug_build() and not manager.panel_open and event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode:

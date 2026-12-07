@@ -63,4 +63,4 @@ func run():
 	await create_timer(1.3).timeout
 	check(session.phase()=="Amanhecer" and get_nodes_in_group("night_enemies").is_empty(),"descanso encerra ameaça externa")
 	print("RESULT: ",failures)
-	quit(failures)
+	root.get_node("GameFlow").quit_game(failures)
