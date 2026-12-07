@@ -1,4 +1,4 @@
-[gd_scene load_steps=114 format=3]
+[gd_scene load_steps=116 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/surfaces/earth.png" id="1"]
 
@@ -99,6 +99,10 @@
 [ext_resource type="Texture2D" path="res://assets/atlas/boards.tres" id="boards_new"]
 
 [ext_resource type="Script" path="res://scripts/day_cycle.gd" id="cycle_new"]
+
+[ext_resource type="Script" path="res://scripts/combat_world.gd" id="combat_world"]
+
+[ext_resource type="Script" path="res://scripts/campaign_director.gd" id="campaign"]
 
 [sub_resource type="RectangleShape2D" id="Shape_0"]
 size = Vector2(768, 24)
@@ -3690,3 +3694,23 @@ scale = Vector2(0.25, 0.25)
 
 [node name="DayCycle" type="Node" parent="."]
 script = ExtResource("cycle_new")
+
+[node name="CombatWorld" type="Node" parent="."]
+script = ExtResource("combat_world")
+
+[node name="Campaign" type="Node" parent="."]
+script = ExtResource("campaign")
+
+[node name="ResearchSample" type="Node2D" parent="Actors"]
+position = Vector2(1695, 648)
+script = ExtResource("11")
+display_name = "Lâmina guardada"
+description = "Material de investigação."
+
+[node name="Art" type="Polygon2D" parent="Actors/ResearchSample"]
+polygon = PackedVector2Array(-13, -8, 13, -8, 13, 3, -13, 3)
+color = Color(0.65, 0.75, 0.69, 0.9)
+
+[node name="Label" type="Polygon2D" parent="Actors/ResearchSample"]
+polygon = PackedVector2Array(-12, -7, -4, -7, -4, 2, -12, 2)
+color = Color(0.76, 0.7, 0.54, 1)

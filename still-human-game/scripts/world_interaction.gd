@@ -42,6 +42,8 @@ func find_target() -> WorldInteractable:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if get_node("/root/InventorySession").player_health <= 0: return
+	if player.get_node("Combat").busy(): return
 	if panel_open:
 		if event.is_action_pressed("ui_cancel"):
 			close_panel()
@@ -52,6 +54,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		target = find_target()
 		if is_instance_valid(target):
+			var story = get_tree().get_first_node_in_group("campaign")
+			if story and story.try_interact(target):
+				get_viewport().set_input_as_handled()
+				return
 			var text := target.interact()
 			if not text.is_empty():
 				panel_open = true

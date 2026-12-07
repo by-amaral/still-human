@@ -134,9 +134,11 @@ func open_document() -> void:
 	if selected not in inventory.documents: return
 	reading.text = inventory.Catalog.ITEMS[selected].text
 	reader.show()
+	var story = get_tree().get_first_node_in_group("campaign")
+	if story: story.read_document(selected)
 
 func open_inventory() -> void:
-	if manager.panel_open: return
+	if manager.panel_open or manager.player.get_node("Combat").busy() or inventory.player_health <= 0: return
 	manager.panel_open = true
 	manager.player.controls_enabled = false
 	manager.hud.show_target(null)

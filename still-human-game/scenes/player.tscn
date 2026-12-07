@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" path="res://assets/atlas/left_boot.tres" id="3"]
 [ext_resource type="Texture2D" path="res://assets/atlas/right_boot.tres" id="4"]
 [ext_resource type="AudioStream" path="res://assets/audio/footstep.wav" id="5"]
+
+[ext_resource type="Script" path="res://scripts/player_combat.gd" id="combat"]
 
 [sub_resource type="CircleShape2D" id="Circle_player"]
 radius = 14.0
@@ -25,7 +27,7 @@ fill_to = Vector2(1, 0.5)
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
-collision_mask = 1
+collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_player")
 
@@ -65,3 +67,6 @@ ignore_rotation = true
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 process_callback = 0
+
+[node name="Combat" type="Node2D" parent="."]
+script = ExtResource("combat")

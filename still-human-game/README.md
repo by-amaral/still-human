@@ -107,3 +107,60 @@ godot --path . --script res://tests/day_cycle_smoke.gd
 Passaram os testes de cálculo temporal, meia-noite, descanso às 22h/02h, avisos únicos, pausa da mochila/leitura e do jogo, condições de abrigo, cancelamento, confirmação repetida, ponto de despertar livre, persistência e amanhecer natural. A regressão de inventário também passou. Foram inspecionadas capturas reais da renderização noturna do abrigo e da rua; a janela foi controlada por automação, não por uma sessão manual completa. Confira o ciclo jogando, especialmente a legibilidade noturna no seu monitor.
 
 A persistência continua restrita à sessão. Para novo jogo, `new_game()` também restaura dia 1 às 14h e os estados iniciais das portas; recarregue o cenário em seguida.
+
+## Ameaças e combate básico
+
+O porrete começa equipado e não usa espaço da mochila. Clique esquerdo inicia um golpe; manter pressionado não repete golpes. A direção fica fixada no começo, mesmo que Neville continue olhando para o mouse. Durante o golpe, o deslocamento cai para 45% da velocidade normal. O arco mostrado corresponde à região de acerto. Paredes e portas fechadas bloqueiam visão e dano.
+
+À noite surgem no máximo duas ameaças, em pontos externos definidos no nó `CombatWorld`. Os pontos são testados contra colisões, distância do jogador, câmera e outros inimigos. Se não houver um ponto válido, o surgimento espera. Não há ondas, reposição durante a mesma noite, loot ou experiência. Cada noite possui um par de IDs diferente.
+
+Para testar: abra a cena principal com F5, dê foco à janela do jogo e use F8 para chegar às 18:59. Espere o aviso de noite, saia para a rua e siga na direção das extremidades. Também existe um ponto no pátio externo entre as casas. Mova-se ao redor do carro para quebrar a visão; correr de frente é mais rápido que recuar. A ameaça prepara o golpe por 0,65 s, permitindo sair do alcance antes do acerto.
+
+### Valores e arquivos
+
+| Parâmetro | Valor inicial | Onde editar |
+| --- | --- | --- |
+| Vida de Neville | 100 | `inventory_session.gd`, `player_max_health` |
+| Dano do porrete | 25 | `player.tscn/Combat`, `player_combat.gd` |
+| Alcance / meio arco | 66 px / 0,8 rad | `Player/Combat` |
+| Preparação / ativo / recuperação do porrete | 0,16 / 0,13 / 0,32 s | `Player/Combat` |
+| Invulnerabilidade após dano | 0,7 s | `Player/Combat` |
+| Vida da ameaça | 60 | `night_enemy.tscn`, `night_enemy.gd` |
+| Dano / velocidade | 20 / 122 px/s | Cena da ameaça |
+| Detecção / alcance de ataque | 330 / 43 px | Cena da ameaça |
+| Preparação / recuperação | 0,65 / 0,85 s | Cena da ameaça |
+| Busca após perder visão | 3 s | Cena da ameaça |
+| Limite de inimigos e pontos | 2 / três candidatos | `neighborhood.tscn/CombatWorld` |
+
+`night_enemy.gd` controla ocioso, perseguição, preparação, acerto, recuperação, impacto, retirada e morte. `player_combat.gd` é o único caminho de dano do jogador; `take_damage()` da ameaça é o único caminho de dano dela. O controle de surgimento, navegação, persistência e derrota fica em `combat_world.gd`.
+
+A navegação usa AStarGrid2D com células de 32 px, construídas consultando as colisões reais e a folga do corpo. Portas atualizam apenas células próximas quando mudam de estado. O caminho é recalculado no máximo a cada 0,45 s por inimigo; o destino é a última posição vista. Um caminho impossível retorna vazio, sem empurrar o inimigo diretamente contra a parede.
+
+### Pausa, abrigo e estado da sessão
+
+Mochila, leitura, pausa e descanso congelam IA, ataques, dano e invulnerabilidade junto com o relógio. A mochila não abre durante um golpe. Ações de interface não iniciam ataques. Portas verificam também os corpos inimigos antes de fechar, evitando criar colisão sobre eles.
+
+O abrigo não concede imunidade por área. Uma porta aberta permite entrada física; uma fechada bloqueia passagem e ataques. Descansar exige os requisitos domésticos anteriores e ausência de inimigo vivo dentro do abrigo ou golpe válido contra Neville. Um inimigo do lado de fora, bloqueado pelas paredes, não impede descanso. Dormir não recupera vida.
+
+No amanhecer natural, ataques pendentes são cancelados e as ameaças voltam ao ponto de origem. Se a retirada não se resolver em dez segundos, desaparecem com uma transição breve. No salto por descanso, a retirada é resolvida durante a transição, sem simular horas de combate. Essa é uma regra deste inimigo hostil do protótipo, não uma regra narrativa para todos os infectados.
+
+Vida, posições, mortes e grupos são guardados no autoload existente, sem referências persistentes a nós. Ao recarregar a cena, inimigos vivos retomam na posição registrada, mas reiniciam o comportamento em estado ocioso, cancelando ataques pendentes. Se a posição estiver ocupada pelo jogador, a restauração aguarda espaço. A memória de perseguição não é preservada entre cenas. Mortos não retornam na mesma noite.
+
+Ao morrer, Neville para e aparece apenas a opção **Reiniciar partida**, que limpa horário, vida, inventário, coleta, reparos, portas e ameaças. Não há checkpoint ou salvamento em disco.
+
+### Testes de combate
+
+```sh
+godot --headless --path . --script res://tests/combat_smoke.gd
+godot --path . --script res://tests/combat_playthrough.gd
+```
+
+Os testes verificam detecção, bloqueios físicos, caminhos livres ao redor do carro, golpe único, direção fixada, alvo atrás/atrás de parede, invulnerabilidade, pausa, mochila durante golpe, fuga do alcance, morte, persistência, limite do grupo, retirada, derrota e reinício. O percurso automatizado em janela faz a perseguição contornar um carro, quebra a visão, derrota uma ameaça e descansa com outra bloqueada fora. As regressões de inventário e ciclo também são executadas.
+
+A execução em janela usa entradas e posicionamentos controlados pelo teste, não uma sessão manual de gameplay. A captura foi inspecionada para leitura da silhueta, barra de vida e combate noturno. Ainda é necessário avaliar manualmente dificuldade, sensação dos golpes e aproximação de cantos estreitos. O visual da ameaça reutiliza o torso provisório, com casaco rasgado e braços alongados; não representa Ruth ou Cortman. Não foram adicionados ataques a barricadas, armas de fogo, stamina ou combos.
+
+### Missões, investigação e eventos narrativos
+
+Os seis capítulos estão conectados ao cenário principal: abrigo → exploração → pesquisa → encontro diurno com Ruth → três noites de convivência → exame, carta e desfecho. Os objetivos aparecem no HUD; E inicia interações, botões/Enter conduzem diálogos e I permite reler descobertas. A bancada tem seleção e confirmação próprias. O final oferece nova partida e interrompe combate/relógio.
+
+Veja [CAMPAIGN.md](CAMPAIGN.md) para o percurso completo, IDs, condições, escolhas, adaptações e comandos de teste. O progresso persiste apenas na sessão. As observações de etapas antigas acima sobre ausência de campanha descrevem o estado histórico daquela entrega.

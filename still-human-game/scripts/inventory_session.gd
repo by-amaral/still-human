@@ -6,14 +6,21 @@ var stacks: Array[Dictionary] = []
 var documents: Array[String] = []
 var remaining: Dictionary = {}
 var repaired: Dictionary = {}
+@export var player_max_health: int = 100
+var player_health: int = 100
+var enemies: Dictionary = {}
 var energy: int = 65
+var campaign: Dictionary = preload("res://scripts/campaign_data.gd").initial()
 
 func new_game() -> void:
+	campaign = preload("res://scripts/campaign_data.gd").initial()
 	stacks.clear()
 	documents.clear()
 	remaining.clear()
 	repaired.clear()
 	energy = 65
+	player_health = player_max_health
+	enemies.clear()
 	elapsed_minutes = initial_hour * 60.0
 	doors.clear()
 	notices.clear()
@@ -195,4 +202,11 @@ func rest_requirements() -> Array[String]:
 	if not shelter_door_closed: pending.append("Feche a porta principal.")
 	if not repaired.get("shelter_north_window", false): pending.append("Repare a janela ao lado do fogão.")
 	if not (hour() >= night_hour or hour() < dawn_hour): pending.append("Você pode descansar quando anoitecer.")
+	var combat = get_tree().get_first_node_in_group("combat_world")
+	if combat and combat.rest_obstruction(): pending.append("Afaste a ameaça de dentro do abrigo antes de descansar.")
+	if player_health <= 0: pending.append("Neville não pode descansar.")
+	var story = get_tree().get_first_node_in_group("campaign")
+	if story:
+		var reason: String = story.rest_obstruction()
+		if not reason.is_empty(): pending.append(reason)
 	return pending

@@ -40,3 +40,7 @@ Para os materiais, prefira tiles periódicos de 256 ou 512 px, sem iluminação 
 ## Revisão de movimento e ambientação
 
 `lived_in_atlas.png`, `neville_parts.png` e `journal_paper.png` foram gerados originalmente com image_gen. Prompts em `sources/revision_prompts.json`; recortes em `sources/revision_regions.json`. Os pés e o torso são animados separadamente. `tools/prepare_revision_art.gd` reconstrói esses recortes. Os sons de passos e porta foram sintetizados com Python padrão, sem amostras de terceiros; fonte editável em `tools/make_audio.py`. O arquivo de vento está disponível, mas ainda não é usado na cena.
+
+## Ameaça e porrete do protótipo
+
+A ameaça reutiliza a região `torso` do atlas original `neville_parts.png`, com silhueta adicional de casaco rasgado e braços alongados feita com Polygon2D. O porrete e o arco de ataque são desenhados por código. São representações provisórias, sem material externo adicional e sem identificação com personagens narrativos.

@@ -20,7 +20,7 @@ var previous_step: int = 0
 @onready var footsteps: AudioStreamPlayer2D = $Footsteps
 
 func _physics_process(delta: float) -> void:
-	if not controls_enabled:
+	if not controls_enabled or get_node("/root/InventorySession").player_health <= 0:
 		velocity = Vector2.ZERO
 		return
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -39,11 +39,12 @@ func _physics_process(delta: float) -> void:
 			gait = "forward"
 	else:
 		gait = "idle"
+	if $Combat.busy(): speed_factor *= 0.45
 	velocity = velocity.move_toward(direction * move_speed * speed_factor, (braking if direction.is_zero_approx() else acceleration) * delta)
 	move_and_slide()
 
 func _process(delta: float) -> void:
-	if controls_enabled:
+	if controls_enabled and get_node("/root/InventorySession").player_health > 0:
 		var aim_direction := get_global_mouse_position() - global_position
 		if aim_direction.length_squared() > aim_deadzone * aim_deadzone:
 			orientation.global_rotation = aim_direction.angle()

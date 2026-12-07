@@ -29,7 +29,7 @@ func doorway_occupied() -> bool:
 	var query := PhysicsShapeQueryParameters2D.new()
 	query.shape = clearance
 	query.transform = global_transform
-	query.collision_mask = 2
+	query.collision_mask = 6
 	return not get_world_2d().direct_space_state.intersect_shape(query).is_empty()
 
 func interact() -> String:

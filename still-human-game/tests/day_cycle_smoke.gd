@@ -10,6 +10,8 @@ func check(ok: bool, label: String) -> void:
 func load_world() -> void:
 	world = load("res://scenes/neighborhood.tscn").instantiate()
 	root.add_child(world)
+	# Este teste isola o descanso/combate. A campanha possui teste integrado próprio.
+	world.get_node("Campaign").free()
 	current_scene = world
 	await create_timer(0.05).timeout
 func run() -> void:

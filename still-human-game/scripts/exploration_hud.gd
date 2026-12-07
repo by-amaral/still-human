@@ -5,6 +5,8 @@ signal close_requested
 var domestic_hint: Label
 var page_tween: Tween
 var current_target: Node2D
+var toast: Label
+var toast_tween: Tween
 
 @onready var prompt: Label = $Prompt
 @onready var marker: Label = $TargetMarker
@@ -20,7 +22,7 @@ func _ready() -> void:
 	add_to_group("game_hud")
 	domestic_hint = Label.new()
 	add_child(domestic_hint)
-	domestic_hint.position = Vector2(24, 108)
+	domestic_hint.position = Vector2(24, 196)
 	domestic_hint.add_theme_color_override("font_color", Color(0.9,0.83,0.65))
 	domestic_hint.add_theme_color_override("font_shadow_color", Color.BLACK)
 	domestic_hint.add_theme_constant_override("shadow_offset_x",2)
@@ -76,13 +78,27 @@ func hide_description() -> void:
 	panel.hide()
 	close_button.release_focus()
 
+func clear_feedback() -> void:
+	if toast_tween and toast_tween.is_valid(): toast_tween.kill()
+	if is_instance_valid(toast): toast.queue_free()
+
 func feedback(message: String) -> void:
-	var toast := Label.new()
+	clear_feedback()
+	toast = Label.new()
 	add_child(toast)
 	toast.text = message
-	toast.position = Vector2(24,70)
+	toast.anchor_left = 1.0
+	toast.anchor_right = 1.0
+	toast.offset_left = -430
+	toast.offset_right = -24
+	toast.offset_top = 84
+	toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	toast.add_theme_color_override("font_color", Color(0.95,0.86,0.6))
-	var tween := create_tween()
-	tween.tween_interval(2.0)
-	tween.tween_property(toast,"modulate:a",0.0,0.4)
-	tween.tween_callback(toast.queue_free)
+	toast.add_theme_color_override("font_shadow_color", Color.BLACK)
+	toast.add_theme_constant_override("shadow_offset_x",2)
+	toast.add_theme_constant_override("shadow_offset_y",2)
+	toast_tween = create_tween()
+	toast_tween.tween_interval(3.0)
+	toast_tween.tween_property(toast,"modulate:a",0.0,0.4)
+	toast_tween.tween_callback(toast.queue_free)
