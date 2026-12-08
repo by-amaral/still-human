@@ -22,9 +22,9 @@ Há **um slot automático** e um backup anterior. Solicitações ocorrem no iní
 
 O último checkpoint retomável permanece após a conclusão. **Continuar retorna ao ponto anterior ao final**, não à tela terminal. Derrota permite retomar, reiniciar com confirmação ou voltar ao menu; captura narrativa mantém apresentação própria. Retomar restaura a vida exata registrada, sem cura extra, e desfaz alterações posteriores em todo o estado.
 
-A estrutura JSON v1 tem uma lista fechada de cenas/IDs aceitos. Contém cena, posição validada, vida, minutos absolutos, disposição, pilhas/documentos, coletáveis restantes, reparos/portas, campanha/evidências/escolhas/eventos, localização lógica de Ruth, orientações, lanterna e registros das ameaças noturnas. Não guarda nós, IDs de instâncias ou objetos do motor. O snapshot é uma cópia independente; transformações vetoriais viram pares numéricos. Luz, objetivos apresentados e personagens são reconstruídos.
+A estrutura JSON v2 tem uma lista fechada de cenas/IDs aceitos. Contém cena, posição validada, vida, minutos absolutos, disposição, pilhas/documentos, coletáveis restantes, reparos/portas, campanha/evidências/escolhas/eventos, localização lógica e posição nomeada de Ruth, orientações, lanterna e registros das ameaças noturnas. Não guarda nós, IDs de instâncias ou objetos do motor. O snapshot é uma cópia independente; transformações vetoriais viram pares numéricos. Luz, objetivos apresentados e personagens são reconstruídos.
 
-A carga valida tudo antes de alterar a sessão; pausa a árvore, remove o mundo anterior, restaura dados globais, instancia o mapa e aguarda o registro das colisões. Depois valida a posição (fallback em `780,430`, ponto livre do abrigo), reconcilia mundo/HUD, limpa ataques/bloqueios/avisos e libera entrada. Não chama `new_game` durante uma carga. Ruth é reconstruída uma única vez; recompensas e coletas não são refeitas.
+A carga valida tudo antes de alterar a sessão; pausa a árvore, remove o mundo anterior, restaura dados globais, instancia o mapa e aguarda o registro das colisões. Depois valida a posição (fallback em `780,430`, ponto livre do abrigo, ou `1850,770` no cativeiro), reconcilia mundo/HUD, limpa ataques/bloqueios/avisos e libera entrada. Não chama `new_game` durante uma carga. Ruth é reconstruída uma única vez; recompensas e coletas não são refeitas.
 
 ## Arquivos
 
@@ -37,7 +37,7 @@ Neste Linux, `user://` corresponde a `/home/amaral/.local/share/godot/app_userda
 
 A gravação escreve/flush no temporário, reabre e valida, prepara o backup e substitui o principal por rename. Plataformas que recusam substituir um destino existente usam o backup confirmado antes da troca. Não se promete sobrevivência a qualquer falha de hardware, mas nunca se substitui o único checkpoint válido por um estado morto/terminal. Ao iniciar nova campanha, o backup também passa a pertencer ao novo início.
 
-Arquivo ausente, JSON corrompido, versão incompatível ou campos inválidos retornam erro legível. Backup válido pode ser carregado com aviso. A leitura não apaga arquivos inválidos nem inicia uma partida nova silenciosamente. Não havia formato anterior persistente para migrar.
+Arquivo ausente, JSON corrompido, versão incompatível ou campos inválidos retornam erro legível. Backup válido pode ser carregado com aviso. A leitura não apaga arquivos inválidos nem inicia uma partida nova silenciosamente. O formato v1 é validado antes da migração em memória: pesquisa concluída ganha observação/comparação, segunda noite ganha mesa preparada, terceira noite ganha preparação familiar e registro das caçadas, carta lida ganha ausência. A posição lógica de Ruth é derivada do estado anterior. Nenhuma fala concluída precisa ser repetida; o próximo save estável escreve v2. A leitura não reescreve nem apaga o arquivo v1. Versões desconhecidas continuam sendo recusadas.
 
 ## Testar com segurança
 
@@ -72,9 +72,15 @@ Telas de menu, configurações, controles, HUD e pausa foram capturadas e inspec
 ## Arquivos de implementação
 
 - `game_flow.gd`: menus, pausa, transição de sessão, política e ordem de carga/gravação.
-- `checkpoint_store.gd`: schema v1, validação, temporários e backup.
+- `checkpoint_store.gd`: schema v2, validação, temporários e backup.
 - `shell_ui.gd`: containers, foco e apresentação dos menus.
 - `soundscape.gd`: buses, preferências, efeitos e ambientes únicos.
 - `inventory_session.gd`: continua sendo a autoridade do estado de gameplay; recebeu apenas as flags de orientação.
 
 Os hooks nos sistemas existentes preservam campanha, combate, inventário e mapa. O site não faz parte desta etapa.
+
+## Revisão narrativa
+
+Cada etapa final é retomável: despertar, ausência, leitura, medicação, bolsa com lembrança, hesitação e captura. A última conversa encerra a campanha, sem gravar o terminal. Durante o cativeiro, o bloqueio narrativo permanente de ameaças é reconstruído e permitido pela política de checkpoint; os demais bloqueios ainda impedem salvar. Movimento de Ruth e da cadeira também precisam terminar antes da gravação.
+
+campaign_persistence.gd testa o percurso alternativo com saves/cargas entre interações, migração v1 e rejeição de IDs/preparação inválidos. campaign_revision.gd cobre a revalidação do salto de tempo e consequências físicas/sonoras. Consulte CAMPAIGN.md para limitações de playtest desta revisão.

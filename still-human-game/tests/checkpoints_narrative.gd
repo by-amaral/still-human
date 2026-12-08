@@ -34,7 +34,7 @@ func run() -> void:
  var count := 0
  for node in get_nodes_in_group("interactables"):
   if node.name=="Ruth": count+=1
- check(count==1 and story.ruth.visible and story.ruth.position==Vector2(735,650),"Ruth única no local correto")
+ check(count==1 and story.ruth.visible and story.ruth.position==Vector2(695,565),"Ruth única no local correto")
  check(story.done("door") and story.done("arrival") and not story.busy,"conversas concluídas não repetem")
  check(not world.get_node("Actors/ResearchSample").visible,"evidência coletada não reaparece")
  check(world.get_node("Ambient").color.is_equal_approx(world.get_node("DayCycle").light_color(session.hour())),"iluminação corresponde ao horário salvo")

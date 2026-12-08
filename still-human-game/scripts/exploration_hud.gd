@@ -35,7 +35,9 @@ func _process(_delta: float) -> void:
 	if is_instance_valid(current_target) and not panel.visible:
 		marker.position = current_target.get_global_transform_with_canvas().origin + Vector2(-6, -28)
 	var point := player.global_position
-	if Rect2(192, 192, 768, 672).has_point(point):
+	if get_node("/root/InventorySession").campaign.events.get("captured",false):
+		location_label.text = "STILL HUMAN  /  CATIVEIRO"
+	elif Rect2(192, 192, 768, 672).has_point(point):
 		location_label.text = "STILL HUMAN  /  ABRIGO"
 	elif Rect2(1472, 320, 576, 544).has_point(point):
 		location_label.text = "STILL HUMAN  /  CASA VIZINHA"

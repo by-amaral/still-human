@@ -30,3 +30,8 @@ save('hurt.wav',.30,lambda t:burst(t,58,16,.12))
 save('ui.wav',.08,lambda t:burst(t,440,60,.02))
 save('shelter.wav',8,lambda t:(math.sin(2*math.pi*55*t)*.016+math.sin(2*math.pi*82.5*t)*.008)*min(1,t*4,(8-t)*4))
 save('night.wav',8,lambda t:(math.sin(2*math.pi*42*t)*.025+math.sin(2*math.pi*63*t)*.012)*(0.6+0.4*math.sin(math.pi*t/8)**2)*min(1,t*4,(8-t)*4))
+
+# Ruído de fim de disco e pequenos gestos domésticos, não uma gravação musical.
+save('record_noise.wav',8,lambda t: (random.uniform(-1,1)*.025 + burst(t%1.6,180,100,.08)*.15)*min(1,t*8,(8-t)*8))
+save('domestic.wav',8,lambda t: burst(t%4,160,45,.05)*.25*min(1,(8-t)*8))
+save('knock.wav',.9,lambda t: burst(t% .3,85,45,.08)*.7)

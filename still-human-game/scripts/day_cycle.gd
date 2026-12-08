@@ -138,6 +138,9 @@ func light_color(at_hour: float) -> Color:
 	return day_color.lerp(dusk_color,blend*2.0) if blend < 0.5 else dusk_color.lerp(night_color,(blend-0.5)*2.0)
 
 func apply_light() -> void:
+	if state.campaign.events.get("captured",false):
+		ambient.color = Color(0.24,0.29,0.31)
+		return
 	ambient.color = light_color(state.hour())
 	var darkness := 1.0 - ambient.color.r
 	for light in interior_lights: light.energy = darkness * 0.65
@@ -235,3 +238,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_F8: state.debug_jump(state.night_hour - 1.0/60.0)
 			KEY_F9: state.debug_jump(23.0 + 59.0/60.0)
 			KEY_F10: state.debug_jump(state.dawn_hour - 1.0/60.0)
+
+func advance_safely_to(target_hour: float) -> void:
+	# Chamado somente após a confirmação e revalidação do diretor, sob bloqueio narrativo.
+	for enemy in get_tree().get_nodes_in_group("night_enemies"):
+		world.get_node("CombatWorld").retire(enemy)
+	var target: float = floor(state.elapsed_minutes/1440.0)*1440.0+target_hour*60.0
+	if target <= state.elapsed_minutes: target += 1440.0
+	state.advance_minutes(target-state.elapsed_minutes,"shelter_wait")
+	apply_light()
+	update_clock()

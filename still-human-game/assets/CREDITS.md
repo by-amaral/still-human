@@ -39,7 +39,7 @@ Para os materiais, prefira tiles periódicos de 256 ou 512 px, sem iluminação 
 
 ## Revisão de movimento e ambientação
 
-`lived_in_atlas.png`, `neville_parts.png` e `journal_paper.png` foram gerados originalmente com image_gen. Prompts em `sources/revision_prompts.json`; recortes em `sources/revision_regions.json`. Os pés e o torso são animados separadamente. `tools/prepare_revision_art.gd` reconstrói esses recortes. Os sons de passos e porta foram sintetizados com Python padrão, sem amostras de terceiros; fonte editável em `tools/make_audio.py`. O arquivo de vento está disponível, mas ainda não é usado na cena.
+`lived_in_atlas.png`, `neville_parts.png` e `journal_paper.png` foram gerados originalmente com image_gen. Prompts em `sources/revision_prompts.json`; recortes em `sources/revision_regions.json`. Os pés e o torso são animados separadamente. `tools/prepare_revision_art.gd` reconstrói esses recortes. Os sons de passos e porta foram sintetizados com Python padrão, sem amostras de terceiros; fonte editável em `tools/make_audio.py`. O vento é usado pelo Soundscape no ambiente exterior.
 
 ## Ameaça e porrete do protótipo
 
@@ -64,3 +64,7 @@ Todos os efeitos abaixo são sínteses originais do projeto, produzidas nesta im
 | `night.wav` | Presença noturna abstrata, sem fala |
 
 Os três ambientes têm 8 segundos, PCM mono a 22.050 Hz, loop configurado na importação e envelopes nas extremidades. São mantidos por uma única instância de `Soundscape`, com transições de volume e redução durante painéis/pausa. Há seis vozes espaciais para efeitos, além da voz de interface e das fontes existentes de passos/porta. Os buses são Master, Effects, Ambience e Interface (este último encaminhado a Effects). Não foi adicionada trilha musical nem simulação de oclusão.
+
+## Revisão narrativa
+
+record_noise.wav (agulha no fim do disco), domestic.wav (ruídos domésticos espaçados) e knock.wav (batidas localizadas) são sínteses originais do mesmo tools/make_audio.py, sob a licença MIT do repositório. Nenhuma música comercial foi adicionada. As escolhas abaixar/desligar controlam a fonte do aparelho. Copo, grades e comparação de evidências usam geometria desenhada por código. Textos originais de adaptação; condição e medicação ficcionais, sem finalidade clínica.

@@ -1,55 +1,94 @@
-# Campanha de STILL HUMAN
+# Campanha de STILL HUMAN — revisão narrativa
 
-Atualização: a etapa de interface adicionou menu inicial e persistência em disco. Consulte [CHECKPOINTS.md](CHECKPOINTS.md); as referências abaixo a persistência somente na sessão descrevem o estado anterior dessa etapa.
+Abra o projeto pelo menu principal. E interage, Enter/clique avança falas, I abre a mochila e seus documentos. Mouse continua orientando Neville; recuo e passos laterais mantêm velocidades próprias. Esta revisão preserva mapa, sobrevivência, combate e interfaces anteriores.
 
-Abra `project.godot` no Godot e pressione F5. A cena principal é `scenes/neighborhood.tscn`. Uma sessão nova começa no primeiro capítulo. E interage; os botões/Enter avançam falas e escolhem respostas; I abre documentos. E não avança o diálogo recém-aberto. O relógio anda normalmente enquanto se explora; a cama avança até as 06h, após os requisitos do abrigo e das conversas.
+## Percurso por capítulo
 
-| Capítulo / ID | Próxima ação e conclusão |
+| Capítulo / ID estável | Ações |
 | --- | --- |
-| 1 / `shelter` | Examinar/reparar a janela junto ao fogão com 3 tábuas (quintal e rua), fechar a porta, ouvir Cortman de noite no abrigo e descansar. Reparo antecipado vale. |
-| 2 / `neighbors` | Casa vizinha, a leste: bilhete, lâmina sobre a mesa e cadeira reparada. Os três registros são obrigatórios; a fotografia da família pode ser examinada sem bloquear esta etapa. |
-| 3 / `research` | Bancada junto à cozinha: selecionar lâmina, confirmar exame, registrar observação/hipótese/pergunta. |
-| 4 / `contact` | Ruth aparece durante o dia no caminho entre as casas, perto do varal. Abordagem, aceitação e transição ao abrigo. Fechar a porta aciona seu comentário sobre a barra. |
-| 5 / `companionship` | Primeira conversa à noite, descanso, retorno diurno à cadeira vizinha, segunda conversa em outra noite, novo descanso e terceira conversa em outra noite. Ruth fica junto à mesa. |
-| 6 / `revelation` | Examinar amostra consentida, despertar, recolher carta/frasco na mesa, ler a carta pela mochila, examinar medicação na bancada, selecionar fotografia ao lado da cama, hesitação/captura/último encontro/final. Nova partida está disponível no final. |
+| 1 / shelter | Reparar janela com três tábuas, fechar porta, ouvir Cortman e dormir. A folha na mesa permite preparar a casa até 19h quando o abrigo estiver seguro. |
+| 2 / neighbors | Recolher bilhete e lâmina e observar a cadeira na casa vizinha. Coleta antecipada continua válida. |
+| 3 / research | Na bancada, examinar etiqueta, comparar fichas e registrar observação/hipótese/dúvida em três interações. A data do bilhete contradiz o registro de “casa vazia” e motiva o retorno diurno. |
+| 4 / contact | Encontrar Ruth de dia; negociar distância, guardar porrete e liberar passagem antes de acolhê-la. Se necessário, organizar o abrigo até 07h. |
+| 5 / companionship | Primeira noite, descanso, revisita e preparação dos dois lugares, segunda noite, descanso, fotografia e registro das caçadas, terceira noite. Entre encontros, conversas opcionais, rotina e iniciativa de Ruth. A revisita pode ocorrer antes da primeira noite, depois de entender as datas. |
+| 6 / revelation | Exame consentido; despertar; observar ausência; recolher e ler carta; comparar medicação; escolher fotografia/livro; interagir com bolsa para hesitar; ir à porta para captura; conversar com Ruth no espaço de detenção. Há controle e checkpoints entre essas etapas. |
 
-## Organização e estado
+A folha para organizar o tempo fica sobre a mesa de trabalho, perto da bancada. Objetivos dizem qual preparação falta; a cama continua sendo o descanso entre noites. Não é necessário usar atalhos de debug.
 
-- `scripts/campaign_dialogue.gd`: falas e documentos originais em português; o bilhete existente em `item_catalog.gd` foi preservado.
-- `scripts/campaign_data.gd`: estrutura inicial, IDs de objetivos e contrato de pré-requisitos/conclusões.
-- `scripts/campaign_director.gd`: avaliação do estado real, objetivos, roteamento dos objetos, encontros, escolhas, transições e debug.
-- `scripts/narrative_ui.gd`: apresentação e avanço explícito. `scripts/ruth.gd`: personagem provisória sem colisão, dano ou grupo hostil.
-- `InventorySession.campaign`: capítulo, objetivo, eventos, evidências, escolhas, descansos e localização lógica de Ruth. Persistência **somente na sessão**, inclusive recarregamento do cenário; não há salvamento em disco nem botão Continuar.
+## Conflitos e consequências das cenas
 
-Eventos principais: `cortman`, `first_rest`, `research`, `arrival`, `door`, `night_one`, `revisit`, `night_two`, `night_three`, `exam`, `wake`, `letter_read`, `medicine`, `departure`, `ending`. A conclusão é idempotente. Interromper uma conversa incompleta por troca de cena permite recomeçá-la, sem repetir recompensas. Objetivos verificam inventário e reparos atuais, não apenas sinais de coleta.
+| Cena | Desejo de Neville / Ruth | Impedimento e informação | Mudança visível / próxima ação |
+| --- | --- | --- | --- |
+| Cortman | Proteger rotina / Ruth ainda ausente | Chamado conhecido vindo da janela; o exterior impede segurança | Batidas localizadas, primeiro sono libera investigação |
+| Casa vizinha / pesquisa | Explicar doença e ocupação / Ruth ausente | Etiqueta de M. Vale, preparação e armazenamento assinados pelo plantonista A. Reis, posto da escola, paciente vivo às 14h; sinal semelhante não prova comportamentos iguais | Comparação visual, três registros separados; datas permitem contestar “vazia” |
+| Encontro | Neville quer ajudar e confirmar segurança / Ruth precisa descansar o pé, observar e conservar saída | Porrete e aproximação evocam perigo; ela impõe bolsa consigo e mãos visíveis | Recuo, arma oculta, passagem liberada. Insistência mantém Ruth perto da saída nas primeiras noites |
+| Primeira noite | Neville quer normalidade e segurança / Ruth quer dormir sem virar objeto de exame | Dividir espaço, privacidade da bolsa e alho da rotina; medo também altera a reação | Água junto à mesa ou copo afastado; Ruth se desloca; acordo de não examiná-la dormindo |
+| Dia / retorno | Neville retoma saídas / Ruth observa horários e tenta habitar o lugar | Perguntas sobre rotas, curiosidade pela foto, descanso e limite ao toque | Posições nomeadas; falas únicas sobre saída, aparelho e descanso; iniciativa sobre família e retorno |
+| Revisita | Neville quer confirmar sua leitura / Ruth administra o que sabe | A marca já era visível. A nova informação é cronológica: bilhete posterior à visita declarada vazia | Registro revisto; mesa limpa para duas pessoas deixa de significar abandono |
+| Segunda noite | Ambos querem uma refeição possível | Hábito da xícara, ruído do disco e assunto do dia seguinte; marido aparece numa lembrança de conserto | Jogador prepara cadeira/pano, abaixa ou desliga o som real; proximidade sem exigir toda a história |
+| Terceira noite | Neville defende sua sobrevivência / Ruth questiona como ele identifica perigo | Registro descreve pessoas dormindo sem conferir respiração; fotografia prepara Virginia | Divergência não resolvida; arma guardada, mudança de postura e condições para aceitar exame |
+| Exame | Neville quer certeza / Ruth quer informação e saída | Bancada, ferramenta, mãos e silêncio contradizem promessa de avisar; medo preparado provoca agressão | Ruth caminha à bancada, olha Neville, avança no golpe; fade sem combate/QTE |
+| Despertar / ausência | Neville procura Ruth / ela já fugiu | Casa alterada e cadeira vazia precedem explicação | Controle volta; primeira interação constata ausência, segunda recolhe carta/frasco |
+| Carta / medicação | Neville confronta evidências / Ruth quer que ele fuja | Missão, marido, comunidade viva e tratamento, sentimentos ambivalentes | Carta pessoal relida pela mochila; bancada revisa conclusão sem receita médica |
+| Bolsa / hesitação | Neville tenta sair mas insiste na rotina / Ruth ausente | Objeto pessoal, conferência da casa e perda da tarde | Fotografia ou livro ficam registrados; nova interação avança até noite; porta inicia captura |
+| Captura / despedida | Neville quer entender e conservar um vínculo / Ruth quer acompanhá-lo sem romper com sua comunidade | Sociedade organizada também executa; ele reconhece o medo nos outros | Casa vizinha reaproveitada com grades, luz fria e redução sonora; lembrança retorna; execução ao amanhecer é explícita |
 
-Evidências consultáveis, únicas e sem consumo: `sample`, `chair_record`, `chair_detail`, `research_record`, `ruth_sample`, `exam_record`, `letter`, `medication`, `medicine_record`, `family`, além de `neighbor_note`. O resultado confirmado é um registro separado da amostra; não há spoiler no nome anterior ao exame. Documentos não ocupam os espaços de suprimentos.
+Não há medidor de romance, escolha secreta para impedir o exame ou promessa de múltiplos finais. “Conferir a casa” explicita a hesitação, sem oferecer uma fuga que o código ignoraria.
 
-`choices.approach` (`distance`/`insist`) muda a reação imediata e a confiança expressa na terceira noite. `choices.gesture` (`water`/`space`) muda o gesto inicial e sua lembrança na terceira noite. `choices.music` (`lower`/`off`) muda a resposta cotidiana e a referência de Ruth no final. Não são rotas alternativas nem pontos de romance.
+## Pistas e reinterpretação
 
-As noites usam eventos + contagem de descansos + última noite efetivamente vivida. Saltar dias não executa encontros automaticamente. Uma noite perdida é recuperável em outra noite válida. Descanso informa a conversa pendente; Ruth tem raio de interação amplo. Durante diálogos, relógio/IA/dano/mira/interações ficam bloqueados, golpes inimigos passam a recuperação de 1,2 s e o ataque do jogador impede iniciar o diálogo. O final suspende o mundo sem reduzir a vida a zero.
+| Onde | Leitura inicial plausível | Depois da revelação | Obrigatoriedade |
+| --- | --- | --- | --- |
+| Etiqueta da lâmina e ficha antiga | Mesma infecção explica os ataques | Presença do sinal não distingue vivos tratados de mortos | Obrigatória |
+| Bilhete datado, mesa limpa e retorno à cadeira | Alguém passou por casa abandonada | A casa era habitada depois da passagem de Neville | Obrigatória |
+| Meia-lua e reparo da cadeira, já na primeira visita | Objeto doméstico reconhecível | Confirmação curta e pessoal do marido na carta | Obrigatória |
+| Alho, olhar para mãos e saída | Possível prova de ameaça | Condição de Ruth e medo de Neville coexistem | Obrigatória |
+| Conversa diurna sobre horários/rotas | Cuidado com as saídas | Observação da missão | Opcional |
+| Aparelho, xícara e consertos | Hábito compartilhado, perda incompleta | Vida cotidiana com o marido, sem explicar a cadeira toda hora | Obrigatória na segunda noite; conversa diurna opcional |
+| Foto de Virginia e Kathy | Rotina preserva a família | Promessa de cuidado também alimenta necessidade de controle | Obrigatória antes da terceira noite |
+| Registro das caçadas | Método de sobrevivência | Critério insuficiente para distinguir quem ameaçava Neville | Obrigatória |
+| Frasco e carta | Explicação posterior ao exame | Vida organizada e tratamento que controla a condição | Obrigatória |
 
-## Adaptação e encenação
+## Ritmo: conteúdo e espera
 
-As três noites, os objetos, a meia-lua na cadeira e todas as falas são originais desta adaptação, não transcrições de Matheson. A morte do marido pertence às caçadas passadas de Neville. A nova sociedade não é tratada como moralmente perfeita; sentimentos e medo de Ruth coexistem. Medicação controla a condição ficcional, não cura e não habilita receitas.
+O relógio permanece em **1 minuto de jogo por segundo real**: 06h→19h ainda corresponde a 13 minutos de exploração livre. Não aceleramos globalmente a janela de exploração.
 
-O mapa existente concentra a exploração. Cortman é uma voz textual exterior, sem inimigo eliminável ou dublagem. Ruth usa silhueta provisória com respiração/recuo, sem escolta ou colisão; aproximação, golpe, passagem de tempo e captura usam texto e fades. O pano à mesa e a ausência de Ruth marcam mudanças domésticas. O último encontro é representado sobre fundo escuro, sem construir prisão, cidade ou multidão. A fotografia registra Virginia e Kathy e o antigo quarto convertido em depósito.
+A ação explícita de organizar a casa só aparece funcionalmente quando a preparação do período permite o próximo marco. Revalida abrigo fechado/reparado, saúde e ameaças depois da confirmação. Sem cura, consumo ou multiplicação de encontros; inimigos da noite anterior são retirados. Conversa pendente não pode ser pulada. Descanso continua obrigatório entre as três noites.
 
-## Validação
+Estimativas de leitura/interação, ainda sem medição humana:
+- Pesquisa: 2–4 min de conteúdo; caminhada à casa vizinha depende da exploração.
+- Encontro e primeira noite: 4–7 min de conteúdo.
+- Revisita, preparação e segunda noite: 4–7 min.
+- Foto, registro, terceira noite e exame: 5–8 min.
+- Ausência, carta e desfecho: 5–8 min.
+- Total narrativo estimado: 20–34 min, além de exploração/sobrevivência.
 
-Com o executável do Godot disponível como `godot`:
+Espera ociosa obrigatória até 19h passa a zero quando as tarefas e condições de segurança estão satisfeitas: confirmação e fade duram aproximadamente um segundo. Antes disso há tarefas, descanso ou ameaça a resolver. Essas são estimativas de projeto, não cronômetro de playtest. Testes com falas automáticas não medem emoção nem ritmo.
 
-```sh
-godot --headless --path still-human-game --editor --import
-godot --headless --path still-human-game --script res://tests/campaign_playthrough.gd
-godot --path still-human-game --script res://tests/campaign_playthrough.gd -- alternate
-godot --headless --path still-human-game --script res://tests/campaign_edges.gd
-```
+## Implementação e retomada
 
-O percurso completo foi executado em headless e em janela, nas duas combinações de escolhas. Não usa inicialização de capítulos: coleta, interações E, diálogos, leitura, bancada, descanso, final e nova partida seguem o fluxo normal. O teste posiciona o jogador e acelera a passagem do tempo; não substitui uma sessão manual de caminhada/combate. Confere alcance/linha de visão dos alvos, coleta antecipada, noite perdida, bloqueio do sono, repetição, troca de cena, unicidade de Ruth, carta relida e reinício. Capturas em `/tmp/still-human-story-*.png` e `/tmp/still-human-campaign-ending.png` foram inspecionadas para legibilidade e sobreposição.
+Estado pertence a InventorySession; ordem dos capítulos usa STAGES explícita. Falas/documentos ficam em campaign_dialogue.gd, decisões em campaign_director.gd, movimentos/objetos/som em campaign_staging.gd, comparação visual em evidence_view.gd. Ruth percorre rotas entre Marker2D nomeados; atualizações do diretor não recolocam sua posição durante a cena.
 
-`campaign_edges.gd` cobre os seis preparadores de debug, bloqueio durante ataques, cancelamento do golpe inimigo, imunidade durante diálogos, troca de cena, cancelamento da bancada e recuperação do despertar sem repetir o exame confirmado. `inventory_smoke`, `day_cycle_smoke`, `combat_smoke` e `combat_playthrough` continuam cobrindo sistemas anteriores. Os dois testes focados em descanso removem o diretor narrativo para isolar a mecânica; as restrições narrativas de descanso são verificadas pelo percurso integrado.
+Save JSON v2 conserva listas explícitas de eventos, escolhas e pré-requisitos; migra v1 validado. Veja CHECKPOINTS.md. Eventos novos, posição lógica, escolha do objeto e estados finais sobrevivem à carga. Tween/fala em andamento não são checkpoints; só estados estáveis. Captura é um estado retomável, encerramento terminal não substitui o último save.
 
-Somente em builds de debug, fora de painéis: **Ctrl+Shift+1…6** prepara cada capítulo com reparos, documentos, eventos, Ruth e horário coerentes, e recarrega a cena. Os atalhos F6–F10 do relógio permanecem disponíveis. Não são necessários para concluir a campanha.
+## Validação e limites
 
-Limitações: arte/encenação provisórias, sem vozes, sem salvamento em disco. A validação visual foi automatizada, não uma sessão manual integral. Ritmo de leitura, espera entre noites e dificuldade do combate ainda precisam de avaliação humana.
+Scripts: campaign_playthrough.gd (percurso principal), campaign_persistence.gd -- alternate (percurso com escolhas opostas e gravação/carga após interações), campaign_revision.gd (tempo, revalidação, movimento e áudio), campaign_edges.gd (interrupções), checkpoints_narrative.gd e checkpoints_smoke.gd (persistência e corrupção). Executar com Godot 4.7.2, --headless --path still-human-game --script res://tests/NOME.gd. O smoke tem segunda execução com -- read.
+
+Os percursos automatizados reposicionam o jogador, desativam geração de inimigos e avançam falas/horário: verificam lógica, acessibilidade dos alvos e retomada, não qualidade emocional ou artística. **Não foi feita nesta revisão uma passagem manual completa com caminhada, relógio normal, inimigos ativos e avanço humano das falas; o ambiente não oferece controle manual do jogo.** Revisão auditiva humana também permanece pendente.
+
+Arte de Ruth, copo, grades e comparação é provisória. Não há vozes, escolta complexa, novo mapa, cidade ou multidão. Captura reutiliza a casa vizinha. Aparelho produz ruído original de agulha no fim do disco, não música licenciada. Os textos são originais desta adaptação; doença e medicação são ficcionais, não orientação clínica. Site não foi alterado.
+
+### Registro das verificações desta revisão
+
+Executados no Godot 4.7.2 neste Linux:
+- Importação do projeto e verificação de whitespace com git diff --check.
+- campaign_playthrough.gd: percurso principal completo.
+- campaign_persistence.gd -- alternate: percurso em janela, escolhas opostas, salvar/carregar entre interações, migração v1, rejeição de IDs desconhecidos e preparação ausente; zero falhas.
+- campaign_revision.gd: movimento preservado, revalidação antes do salto, conversa pendente, recursos intactos, revisita antecipada e alteração sonora; zero falhas.
+- campaign_edges.gd: debug, bloqueio de ataque, interrupção e recuperação do exame; zero falhas.
+- checkpoints_narrative.gd, checkpoints_smoke.gd e segunda execução -- read: zero falhas.
+- audio_smoke.gd, day_cycle_smoke.gd e combat_playthrough.gd: zero falhas.
+- campaign_visual.gd: bancada atingida, chegada livre de caixas e capturas de comparação/cativeiro. Capturas inspecionadas em 1280×720. Arte continua provisória.
+
+O primeiro teste de persistência detectou sobreposição do ponto de captura com uma caixa; a posição e o fallback foram corrigidos, e o percurso completo foi repetido com sucesso. Nenhum teste usou o slot pessoal.

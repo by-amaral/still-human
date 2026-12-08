@@ -7,6 +7,7 @@ var body: Label
 var actions: VBoxContainer
 var objective: Label
 var fade: ColorRect
+var evidence_view: Control
 var lines: Array = []
 var cursor := 0
 
@@ -48,6 +49,9 @@ func _ready() -> void:
  body.add_theme_font_size_override("font_size",21)
  body.size_flags_vertical = Control.SIZE_EXPAND_FILL
  box.add_child(body)
+ evidence_view = preload("res://scripts/evidence_view.gd").new()
+ box.add_child(evidence_view)
+ evidence_view.hide()
  actions = VBoxContainer.new()
  box.add_child(actions)
  panel.hide()
@@ -77,6 +81,8 @@ func speak(content: Array) -> void:
  show_line()
 
 func show_line() -> void:
+ evidence_view.hide()
+ panel.anchor_top = 0.60
  clear_actions()
  speaker.text = lines[cursor][0]
  body.text = lines[cursor][1]
@@ -90,6 +96,8 @@ func advance() -> void:
  else: show_line()
 
 func choose(title: String, text: String, options: Dictionary) -> void:
+ evidence_view.hide()
+ panel.anchor_top = 0.60
  panel.show()
  clear_actions()
  speaker.text = title
@@ -114,3 +122,10 @@ func transition(midpoint: Callable = Callable(), reveal_alpha: float = 0.0) -> v
  tween = create_tween()
  tween.tween_property(fade,"color:a",reveal_alpha,0.45)
  await tween.finished
+
+func inspect_evidence(compared: bool) -> void:
+ choose("BANCADA / COMPARAÇÃO" if compared else "BANCADA / PROCEDÊNCIA", "Observe o sinal e compare o estado registrado nas fichas." if compared else "O estojo identifica pessoa, posto e horário. A lâmina pode ser relacionada a uma ficha conhecida.", {"cancel":"Voltar sem registrar","observe":"Guardar esta observação"})
+ panel.anchor_top = 0.28
+ evidence_view.compared = compared
+ evidence_view.show()
+ evidence_view.queue_redraw()

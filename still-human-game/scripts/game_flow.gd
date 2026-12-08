@@ -51,12 +51,15 @@ func request_checkpoint() -> void:
  if autosave_enabled and active_game and not debug_session: pending_save = true
 
 func stable() -> bool:
- if not active_game or loading or debug_session or get_tree().paused or not session.clock_blocks.is_empty() or session.resting or session.player_health<=0: return false
+ if not active_game or loading or debug_session or get_tree().paused or session.clock_blocks.keys().any(func(key): return key!="captivity") or session.resting or session.player_health<=0: return false
  var world = session.active_world
  if not is_instance_valid(world): return false
  var player = world.get_node("Actors/Player")
  var weapon = player.get_node("Combat")
  if weapon.busy() or weapon.hurt_time>0 or weapon.immune_time>0 or player.velocity.length()>1: return false
+ if world.get_node("Campaign").ruth.moving: return false
+ var chair_motion: Tween = world.get_node("Campaign").staging.chair_motion
+ if chair_motion and chair_motion.is_running(): return false
  if world.get_node("Campaign").busy or session.campaign.events.get("ending",false): return false
  for door_name in ["ShelterDoor","NeighborDoor"]:
   if world.get_node("Actors/"+door_name).is_moving: return false
@@ -248,7 +251,7 @@ func show_defeat() -> void:
 func show_ending() -> void:
  mode = "ending"
  ui.clear("STILL HUMAN / FIM")
- ui.label("Neville reconheceu o medo do outro lado da porta.\n\nFim da campanha.\n\nContinuar retorna ao último checkpoint anterior ao desfecho.")
+ ui.label("Amanheceu.\n\nFim da campanha.\n\nContinuar retorna ao último checkpoint anterior ao desfecho.")
  ui.button("Nova partida",request_new_game)
  ui.button("Voltar ao menu",request_menu)
  ui.focus_first()
@@ -338,7 +341,7 @@ func install_world(data: Dictionary, new_campaign: bool) -> void:
  var combat = world.get_node("CombatWorld")
  if not combat.free_point(target):
   # Validação física independente da validação JSON; entrada conhecida e livre no abrigo.
-  player.position = Vector2(780,430)
+  player.position = Vector2(1850,770) if session.campaign.events.get("captured",false) else Vector2(780,430)
   error_notice = "O ponto salvo estava obstruído. Retomada em um ponto seguro do abrigo."
  if not data.is_empty(): player.flashlight.enabled = data.flashlight
  player.velocity = Vector2.ZERO
@@ -354,6 +357,7 @@ func install_world(data: Dictionary, new_campaign: bool) -> void:
  session.resting = false
  world.get_node("Interaction").panel_open = false
  player.controls_enabled = true
+ world.get_node("Campaign").restore_presentation()
  get_tree().paused = false
  active_game = true
  loading = false

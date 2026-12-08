@@ -4,7 +4,7 @@ var session: Node
 var world: Node
 var story: Node
 var player: Node
-var choices := ["Manter distância", "Oferecer água", "Abaixar", "Selecionar", "Examinar e registrar"]
+var choices := ["Manter distância", "Oferecer água", "Abaixar", "Selecionar", "Examinar e registrar", "Examinar lâmina", "Comparar com", "Registrar observação", "Guardar esta", "Reler registro", "Levar a fotografia", "Conferir a casa"]
 func _initialize() -> void: call_deferred("run")
 func check(ok: bool, label: String) -> void:
  print("PASS: " if ok else "FAIL: ",label)
@@ -18,7 +18,7 @@ func load_world() -> void:
  world.get_node("CombatWorld").enemy_limit = 0
  await create_timer(0.1).timeout
 func drain() -> void:
- var deadline := Time.get_ticks_msec()+10000
+ var deadline := Time.get_ticks_msec()+20000
  while story.busy and not story.done("ending") and Time.get_ticks_msec()<deadline:
   if story.ui.panel.visible:
    var buttons = story.ui.actions.get_children()
@@ -31,10 +31,15 @@ func drain() -> void:
   await create_timer(0.02).timeout
  check(not story.busy or story.done("ending"),"diálogo encerra sem bloqueio órfão")
 func interact(name: String, point: Vector2) -> void:
+ if story.busy: await drain()
+ if name=="Ruth":
+  if story.ruth.moving: await story.ruth.arrived
+  point = story.ruth.position+Vector2(55,0)
  player.position = point
  player.get_node("Camera2D").reset_smoothing()
  await physics_frame
  await physics_frame
+ if story.busy: await drain()
  var manager = world.get_node("Interaction")
  var target = manager.find_target()
  check(target != null and str(target.name)==name,"alvo alcançável: "+name)
@@ -68,7 +73,8 @@ func rest() -> void:
  await create_timer(1.1).timeout
 func run() -> void:
  if "alternate" in OS.get_cmdline_user_args():
-  choices = ["Aproximar-se", "Oferecer espaço", "Desligar", "Selecionar", "Examinar e registrar"]
+  choices = ["Aproximar-se", "Oferecer espaço", "Desligar", "Selecionar", "Examinar e registrar", "Examinar lâmina", "Comparar com", "Registrar observação", "Guardar esta", "Reler registro", "Levar a fotografia", "Conferir a casa"]
+ if "alternate" in OS.get_cmdline_user_args(): choices.append("Levar o livro")
  session = root.get_node("InventorySession")
  session.new_game()
  session.game_minutes_per_second = 0
@@ -105,6 +111,10 @@ func run() -> void:
  check(bag.screen.visible,"inventário abre após diálogo")
  bag.close_inventory()
  await interact("ResearchBench",Vector2(580,390))
+ check(story.done("sample_examined") and not story.done("research"),"procedência antes da interpretação")
+ await interact("ResearchBench",Vector2(580,390))
+ check(story.done("sample_compared") and not story.done("research"),"comparação antes da conclusão")
+ await interact("ResearchBench",Vector2(580,390))
  check(story.done("research") and session.count("research_record")==1,"pesquisa registrada")
  # Repetição oferece apenas cancelar; nenhuma recompensa duplicada.
  await interact("ResearchBench",Vector2(580,390))
@@ -126,6 +136,8 @@ func run() -> void:
  await hour(9)
  await interact("RepairedChair",Vector2(1690,790))
  check(story.done("revisit"),"retorno diurno e pista registrada")
+ await interact("DiningTable",Vector2(510,710))
+ check(story.done("table_set"),"dois lugares preparados pelo jogador")
  # Troca de cena preserva escolhas, posições lógicas e itens.
  world.queue_free()
  await process_frame
@@ -142,6 +154,8 @@ func run() -> void:
  story.evaluate()
  check(story.pending_night().is_empty(),"salto de dias não dispensa descanso entre encontros")
  await rest()
+ await interact("BedsideCabinet",Vector2(735,340))
+ await interact("ResearchBench",Vector2(580,390))
  await hour(22)
  await interact("Ruth",Vector2(750,565))
  check(story.done("night_three") and session.count("ruth_sample"),"terceira noite e consentimento")
@@ -149,7 +163,9 @@ func run() -> void:
  check(story.done("exam") and not story.ruth.visible and session.player_health==hp,"exame e fuga sem derrota")
  await interact("ResearchBench",Vector2(580,390))
  check(session.count("exam_record")==1,"exame único")
- await interact("DiningTable",Vector2(705,710))
+ await interact("DiningTable",Vector2(510,710))
+ check(story.done("absence") and not session.count("letter"),"ausência percebida antes da carta")
+ await interact("DiningTable",Vector2(510,710))
  bag = world.get_node("InventoryUI")
  bag.open_inventory()
  bag.select("letter")
@@ -161,6 +177,12 @@ func run() -> void:
  await interact("ResearchBench",Vector2(580,390))
  check(story.done("medicine"),"medicação reinterpreta pesquisa")
  await interact("BedsideCabinet",Vector2(735,340))
+ check(story.done("bag_packed") and not story.done("captured"),"lembrança não dispara todo o final")
+ await interact("DepartureBag",Vector2(740,770))
+ check(story.done("hesitation") and not story.done("captured"),"controle retorna depois da hesitação")
+ await interact("ShelterDoor",Vector2(672,800))
+ check(story.done("captured") and player.position.x>1472,"captura muda de ambiente")
+ await interact("Ruth",Vector2(1860,755))
  check(story.done("ending") and session.clock_blocks.has("campaign_complete"),"final alcançado, mundo suspenso")
  check(root.get_node("GameFlow").mode!="defeat","captura não usa derrota")
  if DisplayServer.get_name() != "headless":

@@ -170,3 +170,7 @@ Veja [CAMPAIGN.md](CAMPAIGN.md) para o percurso completo, IDs, condições, esco
 F5 agora abre o menu inicial. Continuar retoma um checkpoint persistente; Nova partida pede confirmação quando houver progresso. Esc respeita documento → mochila → pausa e permite pausar uma conversa sem perder sua posição. Configurações incluem volumes, tela cheia e redução de flashes de dano. Efeitos e ambientes originais estão integrados.
 
 O jogo salva automaticamente em pontos estáveis após início, descanso e marcos narrativos. Derrota oferece retomada completa; o final conserva o último checkpoint anterior. Preferências ficam separadas do progresso. Veja [CHECKPOINTS.md](CHECKPOINTS.md) para política, localização dos arquivos, testes isolados e limitações. As notas anteriores sobre persistência somente na sessão descrevem a entrega anterior.
+
+### Revisão narrativa da campanha
+
+Ruth tem rotina, aproximação física e conversas contextuais; investigação usa etiqueta/comparação/registro, e o desfecho tem etapas retomáveis. A folha sobre a mesa permite organizar a casa até o próximo horário quando tarefas e segurança permitirem, preservando o relógio normal. Checkpoints v1 são migrados para v2. Percurso, pistas, estimativas e limites de validação estão em [CAMPAIGN.md](CAMPAIGN.md) e [CHECKPOINTS.md](CHECKPOINTS.md).

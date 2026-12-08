@@ -52,10 +52,10 @@ func run() -> void:
  check(not story.done("exam") and not story.busy and session.count("ruth_sample"),"cancelar bancada preserva evidência")
  # Interrompe depois do exame confirmado, antes de terminar o despertar.
  story.run_event("exam")
- while story.ui.panel.visible:
-  story.ui.actions.get_child(0).pressed.emit()
+ var deadline := Time.get_ticks_msec()+20000
+ while not story.done("exam") and Time.get_ticks_msec()<deadline:
+  if story.ui.panel.visible: story.ui.actions.get_child(0).pressed.emit()
   await process_frame
- await create_timer(0.45).timeout
  check(story.done("exam") and not story.done("wake"),"exame confirmado antes da interrupção")
  world.queue_free()
  await process_frame

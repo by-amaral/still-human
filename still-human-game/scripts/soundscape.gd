@@ -105,6 +105,7 @@ func _process(delta: float) -> void:
     "wind": target = 0.2 if session.inside_shelter else 0.8
     "shelter": target = 0.6 if session.inside_shelter else 0.0
     "night": target = 0.5 if session.phase()=="Noite" else 0.0
+   if session.campaign.events.get("captured",false): target = 0.08 if id=="shelter" else 0.0
    if blocked: target *= 0.2
   levels[id] = move_toward(float(levels[id]),target,delta*0.35)
   loops[id].volume_db = linear_to_db(maxf(0.0001,levels[id]))
@@ -122,6 +123,7 @@ func _exit_tree() -> void:
  streams.clear()
 
 func stop_everything() -> void:
+ for voice in get_tree().get_nodes_in_group("story_audio"): voice.stop()
  set_process(false)
  stop_actions()
  ui_voice.stop()
